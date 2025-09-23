@@ -1,0 +1,18 @@
+	LOAD R0, 2
+	MOV R1, R0
+	LOAD R0, 3
+	MOV R2, R0
+	LOAD R0, 2
+	ADD R2, R0
+	MOV R3, R2
+	LOAD R0, 4
+	LESS R3, R0
+	MOV R31, R3
+	LOGJMP label_0
+	ADD R1, 1
+label_0:
+	MOV R30, R2
+	CALL print
+	MOV R30, R1
+	CALL print
+	RET

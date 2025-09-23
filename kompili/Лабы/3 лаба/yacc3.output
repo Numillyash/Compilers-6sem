@@ -1,0 +1,2382 @@
+State 1 conflicts: 5 shift/reduce
+State 8 conflicts: 9 shift/reduce
+State 91 conflicts: 1 shift/reduce
+State 94 conflicts: 5 shift/reduce
+
+
+Grammar
+
+    0 $accept: commands $end
+
+    1 commands: %empty
+    2         | commands command
+
+    3 command: operations
+    4        | condition
+    5        | cycle
+    6        | ERROR
+
+    7 operations: %empty
+    8           | operations operat semicolon
+    9           | OBRACE operations EBRACE
+
+   10 semicolon: SEMICOLON
+   11          | semicolon SEMICOLON
+
+   12 operat: exprat
+   13       | RETURN
+   14       | PRINT VAR
+   15       | PRINT NUMBER
+
+   16 exprat: OPEN exprat END
+   17       | exprat ADD exprat
+   18       | exprat SUB exprat
+   19       | exprat MUL exprat
+   20       | exprat DEV exprat
+   21       | exprat REM exprat
+   22       | exprat INC
+   23       | exprat DEC
+   24       | INC exprat
+   25       | DEC exprat
+   26       | exprat RSHIFT exprat
+   27       | exprat LSHIFT exprat
+   28       | exprat MORE exprat
+   29       | exprat LESS exprat
+   30       | exprat MEQUAL exprat
+   31       | exprat LEQUAL exprat
+   32       | exprat EQUAL exprat
+   33       | exprat NOTEQUAL exprat
+   34       | exprat BOR exprat
+   35       | exprat BAND exprat
+   36       | exprat OR exprat
+   37       | exprat AND exprat
+   38       | exprat DASS exprat
+   39       | exprat MASS exprat
+   40       | exprat AASS exprat
+   41       | exprat SASS exprat
+   42       | exprat ASS exprat
+   43       | ADD exprat
+   44       | SUB exprat
+   45       | numvar
+
+   46 numvar: NUMBER
+   47       | VAR
+
+   48 condition: IF OPEN exprat END body other
+
+   49 other: %empty
+
+   50 $@1: %empty
+
+   51 other: ELSE $@1 body
+
+   52 body: OBRACE commands EBRACE
+   53     | operat semicolon
+   54     | condition
+   55     | cycle
+
+   56 cycle: WHILE OPEN exprat END body
+
+
+Terminals, with rules where they appear
+
+$end (0) 0
+error (256)
+IF (258) 48
+ELSE (259) 51
+WHILE (260) 56
+PRINT (261) 14 15
+RETURN (262) 13
+VAR (263) 14 47
+NUMBER (264) 15 46
+INC (265) 22 24
+DEC (266) 23 25
+OR (267) 36
+AND (268) 37
+OPEN (269) 16 48 56
+END (270) 16 48 56
+OBRACE (271) 9 52
+EBRACE (272) 9 52
+SEMICOLON (273) 10 11
+ERROR (274) 6
+MUL (275) 19
+DEV (276) 20
+BOR (277) 34
+BAND (278) 35
+RSHIFT (279) 26
+LSHIFT (280) 27
+ADD (281) 17 43
+SUB (282) 18 44
+DASS (283) 38
+MASS (284) 39
+AASS (285) 40
+SASS (286) 41
+ASS (287) 42
+MORE (288) 28
+LESS (289) 29
+MEQUAL (290) 30
+LEQUAL (291) 31
+EQUAL (292) 32
+REM (293) 21
+NOTEQUAL (294) 33
+
+
+Nonterminals, with rules where they appear
+
+$accept (40)
+    on left: 0
+commands (41)
+    on left: 1 2, on right: 0 2 52
+command (42)
+    on left: 3 4 5 6, on right: 2
+operations (43)
+    on left: 7 8 9, on right: 3 8 9
+semicolon (44)
+    on left: 10 11, on right: 8 11 53
+operat (45)
+    on left: 12 13 14 15, on right: 8 53
+exprat (46)
+    on left: 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33
+    34 35 36 37 38 39 40 41 42 43 44 45, on right: 12 16 17 18 19 20
+    21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41
+    42 43 44 48 56
+numvar (47)
+    on left: 46 47, on right: 45
+condition (48)
+    on left: 48, on right: 4 54
+other (49)
+    on left: 49 51, on right: 48
+$@1 (50)
+    on left: 50, on right: 51
+body (51)
+    on left: 52 53 54 55, on right: 48 51 56
+cycle (52)
+    on left: 56, on right: 5 55
+
+
+State 0
+
+    0 $accept: . commands $end
+
+    $default  reduce using rule 1 (commands)
+
+    commands  go to state 1
+
+
+State 1
+
+    0 $accept: commands . $end
+    2 commands: commands . command
+
+    $end    shift, and go to state 2
+    IF      shift, and go to state 3
+    WHILE   shift, and go to state 4
+    OBRACE  shift, and go to state 5
+    ERROR   shift, and go to state 6
+
+    $end      [reduce using rule 7 (operations)]
+    IF        [reduce using rule 7 (operations)]
+    WHILE     [reduce using rule 7 (operations)]
+    OBRACE    [reduce using rule 7 (operations)]
+    ERROR     [reduce using rule 7 (operations)]
+    $default  reduce using rule 7 (operations)
+
+    command     go to state 7
+    operations  go to state 8
+    condition   go to state 9
+    cycle       go to state 10
+
+
+State 2
+
+    0 $accept: commands $end .
+
+    $default  accept
+
+
+State 3
+
+   48 condition: IF . OPEN exprat END body other
+
+    OPEN  shift, and go to state 11
+
+
+State 4
+
+   56 cycle: WHILE . OPEN exprat END body
+
+    OPEN  shift, and go to state 12
+
+
+State 5
+
+    9 operations: OBRACE . operations EBRACE
+
+    OBRACE  shift, and go to state 5
+
+    $default  reduce using rule 7 (operations)
+
+    operations  go to state 13
+
+
+State 6
+
+    6 command: ERROR .
+
+    $default  reduce using rule 6 (command)
+
+
+State 7
+
+    2 commands: commands command .
+
+    $default  reduce using rule 2 (commands)
+
+
+State 8
+
+    3 command: operations .
+    8 operations: operations . operat semicolon
+
+    PRINT   shift, and go to state 14
+    RETURN  shift, and go to state 15
+    VAR     shift, and go to state 16
+    NUMBER  shift, and go to state 17
+    INC     shift, and go to state 18
+    DEC     shift, and go to state 19
+    OPEN    shift, and go to state 20
+    ADD     shift, and go to state 21
+    SUB     shift, and go to state 22
+
+    PRINT     [reduce using rule 3 (command)]
+    RETURN    [reduce using rule 3 (command)]
+    VAR       [reduce using rule 3 (command)]
+    NUMBER    [reduce using rule 3 (command)]
+    INC       [reduce using rule 3 (command)]
+    DEC       [reduce using rule 3 (command)]
+    OPEN      [reduce using rule 3 (command)]
+    ADD       [reduce using rule 3 (command)]
+    SUB       [reduce using rule 3 (command)]
+    $default  reduce using rule 3 (command)
+
+    operat  go to state 23
+    exprat  go to state 24
+    numvar  go to state 25
+
+
+State 9
+
+    4 command: condition .
+
+    $default  reduce using rule 4 (command)
+
+
+State 10
+
+    5 command: cycle .
+
+    $default  reduce using rule 5 (command)
+
+
+State 11
+
+   48 condition: IF OPEN . exprat END body other
+
+    VAR     shift, and go to state 16
+    NUMBER  shift, and go to state 17
+    INC     shift, and go to state 18
+    DEC     shift, and go to state 19
+    OPEN    shift, and go to state 20
+    ADD     shift, and go to state 21
+    SUB     shift, and go to state 22
+
+    exprat  go to state 26
+    numvar  go to state 25
+
+
+State 12
+
+   56 cycle: WHILE OPEN . exprat END body
+
+    VAR     shift, and go to state 16
+    NUMBER  shift, and go to state 17
+    INC     shift, and go to state 18
+    DEC     shift, and go to state 19
+    OPEN    shift, and go to state 20
+    ADD     shift, and go to state 21
+    SUB     shift, and go to state 22
+
+    exprat  go to state 27
+    numvar  go to state 25
+
+
+State 13
+
+    8 operations: operations . operat semicolon
+    9           | OBRACE operations . EBRACE
+
+    PRINT   shift, and go to state 14
+    RETURN  shift, and go to state 15
+    VAR     shift, and go to state 16
+    NUMBER  shift, and go to state 17
+    INC     shift, and go to state 18
+    DEC     shift, and go to state 19
+    OPEN    shift, and go to state 20
+    EBRACE  shift, and go to state 28
+    ADD     shift, and go to state 21
+    SUB     shift, and go to state 22
+
+    operat  go to state 23
+    exprat  go to state 24
+    numvar  go to state 25
+
+
+State 14
+
+   14 operat: PRINT . VAR
+   15       | PRINT . NUMBER
+
+    VAR     shift, and go to state 29
+    NUMBER  shift, and go to state 30
+
+
+State 15
+
+   13 operat: RETURN .
+
+    $default  reduce using rule 13 (operat)
+
+
+State 16
+
+   47 numvar: VAR .
+
+    $default  reduce using rule 47 (numvar)
+
+
+State 17
+
+   46 numvar: NUMBER .
+
+    $default  reduce using rule 46 (numvar)
+
+
+State 18
+
+   24 exprat: INC . exprat
+
+    VAR     shift, and go to state 16
+    NUMBER  shift, and go to state 17
+    INC     shift, and go to state 18
+    DEC     shift, and go to state 19
+    OPEN    shift, and go to state 20
+    ADD     shift, and go to state 21
+    SUB     shift, and go to state 22
+
+    exprat  go to state 31
+    numvar  go to state 25
+
+
+State 19
+
+   25 exprat: DEC . exprat
+
+    VAR     shift, and go to state 16
+    NUMBER  shift, and go to state 17
+    INC     shift, and go to state 18
+    DEC     shift, and go to state 19
+    OPEN    shift, and go to state 20
+    ADD     shift, and go to state 21
+    SUB     shift, and go to state 22
+
+    exprat  go to state 32
+    numvar  go to state 25
+
+
+State 20
+
+   16 exprat: OPEN . exprat END
+
+    VAR     shift, and go to state 16
+    NUMBER  shift, and go to state 17
+    INC     shift, and go to state 18
+    DEC     shift, and go to state 19
+    OPEN    shift, and go to state 20
+    ADD     shift, and go to state 21
+    SUB     shift, and go to state 22
+
+    exprat  go to state 33
+    numvar  go to state 25
+
+
+State 21
+
+   43 exprat: ADD . exprat
+
+    VAR     shift, and go to state 16
+    NUMBER  shift, and go to state 17
+    INC     shift, and go to state 18
+    DEC     shift, and go to state 19
+    OPEN    shift, and go to state 20
+    ADD     shift, and go to state 21
+    SUB     shift, and go to state 22
+
+    exprat  go to state 34
+    numvar  go to state 25
+
+
+State 22
+
+   44 exprat: SUB . exprat
+
+    VAR     shift, and go to state 16
+    NUMBER  shift, and go to state 17
+    INC     shift, and go to state 18
+    DEC     shift, and go to state 19
+    OPEN    shift, and go to state 20
+    ADD     shift, and go to state 21
+    SUB     shift, and go to state 22
+
+    exprat  go to state 35
+    numvar  go to state 25
+
+
+State 23
+
+    8 operations: operations operat . semicolon
+
+    SEMICOLON  shift, and go to state 36
+
+    semicolon  go to state 37
+
+
+State 24
+
+   12 operat: exprat .
+   17 exprat: exprat . ADD exprat
+   18       | exprat . SUB exprat
+   19       | exprat . MUL exprat
+   20       | exprat . DEV exprat
+   21       | exprat . REM exprat
+   22       | exprat . INC
+   23       | exprat . DEC
+   26       | exprat . RSHIFT exprat
+   27       | exprat . LSHIFT exprat
+   28       | exprat . MORE exprat
+   29       | exprat . LESS exprat
+   30       | exprat . MEQUAL exprat
+   31       | exprat . LEQUAL exprat
+   32       | exprat . EQUAL exprat
+   33       | exprat . NOTEQUAL exprat
+   34       | exprat . BOR exprat
+   35       | exprat . BAND exprat
+   36       | exprat . OR exprat
+   37       | exprat . AND exprat
+   38       | exprat . DASS exprat
+   39       | exprat . MASS exprat
+   40       | exprat . AASS exprat
+   41       | exprat . SASS exprat
+   42       | exprat . ASS exprat
+
+    INC       shift, and go to state 38
+    DEC       shift, and go to state 39
+    OR        shift, and go to state 40
+    AND       shift, and go to state 41
+    MUL       shift, and go to state 42
+    DEV       shift, and go to state 43
+    BOR       shift, and go to state 44
+    BAND      shift, and go to state 45
+    RSHIFT    shift, and go to state 46
+    LSHIFT    shift, and go to state 47
+    ADD       shift, and go to state 48
+    SUB       shift, and go to state 49
+    DASS      shift, and go to state 50
+    MASS      shift, and go to state 51
+    AASS      shift, and go to state 52
+    SASS      shift, and go to state 53
+    ASS       shift, and go to state 54
+    MORE      shift, and go to state 55
+    LESS      shift, and go to state 56
+    MEQUAL    shift, and go to state 57
+    LEQUAL    shift, and go to state 58
+    EQUAL     shift, and go to state 59
+    REM       shift, and go to state 60
+    NOTEQUAL  shift, and go to state 61
+
+    $default  reduce using rule 12 (operat)
+
+
+State 25
+
+   45 exprat: numvar .
+
+    $default  reduce using rule 45 (exprat)
+
+
+State 26
+
+   17 exprat: exprat . ADD exprat
+   18       | exprat . SUB exprat
+   19       | exprat . MUL exprat
+   20       | exprat . DEV exprat
+   21       | exprat . REM exprat
+   22       | exprat . INC
+   23       | exprat . DEC
+   26       | exprat . RSHIFT exprat
+   27       | exprat . LSHIFT exprat
+   28       | exprat . MORE exprat
+   29       | exprat . LESS exprat
+   30       | exprat . MEQUAL exprat
+   31       | exprat . LEQUAL exprat
+   32       | exprat . EQUAL exprat
+   33       | exprat . NOTEQUAL exprat
+   34       | exprat . BOR exprat
+   35       | exprat . BAND exprat
+   36       | exprat . OR exprat
+   37       | exprat . AND exprat
+   38       | exprat . DASS exprat
+   39       | exprat . MASS exprat
+   40       | exprat . AASS exprat
+   41       | exprat . SASS exprat
+   42       | exprat . ASS exprat
+   48 condition: IF OPEN exprat . END body other
+
+    INC       shift, and go to state 38
+    DEC       shift, and go to state 39
+    OR        shift, and go to state 40
+    AND       shift, and go to state 41
+    END       shift, and go to state 62
+    MUL       shift, and go to state 42
+    DEV       shift, and go to state 43
+    BOR       shift, and go to state 44
+    BAND      shift, and go to state 45
+    RSHIFT    shift, and go to state 46
+    LSHIFT    shift, and go to state 47
+    ADD       shift, and go to state 48
+    SUB       shift, and go to state 49
+    DASS      shift, and go to state 50
+    MASS      shift, and go to state 51
+    AASS      shift, and go to state 52
+    SASS      shift, and go to state 53
+    ASS       shift, and go to state 54
+    MORE      shift, and go to state 55
+    LESS      shift, and go to state 56
+    MEQUAL    shift, and go to state 57
+    LEQUAL    shift, and go to state 58
+    EQUAL     shift, and go to state 59
+    REM       shift, and go to state 60
+    NOTEQUAL  shift, and go to state 61
+
+
+State 27
+
+   17 exprat: exprat . ADD exprat
+   18       | exprat . SUB exprat
+   19       | exprat . MUL exprat
+   20       | exprat . DEV exprat
+   21       | exprat . REM exprat
+   22       | exprat . INC
+   23       | exprat . DEC
+   26       | exprat . RSHIFT exprat
+   27       | exprat . LSHIFT exprat
+   28       | exprat . MORE exprat
+   29       | exprat . LESS exprat
+   30       | exprat . MEQUAL exprat
+   31       | exprat . LEQUAL exprat
+   32       | exprat . EQUAL exprat
+   33       | exprat . NOTEQUAL exprat
+   34       | exprat . BOR exprat
+   35       | exprat . BAND exprat
+   36       | exprat . OR exprat
+   37       | exprat . AND exprat
+   38       | exprat . DASS exprat
+   39       | exprat . MASS exprat
+   40       | exprat . AASS exprat
+   41       | exprat . SASS exprat
+   42       | exprat . ASS exprat
+   56 cycle: WHILE OPEN exprat . END body
+
+    INC       shift, and go to state 38
+    DEC       shift, and go to state 39
+    OR        shift, and go to state 40
+    AND       shift, and go to state 41
+    END       shift, and go to state 63
+    MUL       shift, and go to state 42
+    DEV       shift, and go to state 43
+    BOR       shift, and go to state 44
+    BAND      shift, and go to state 45
+    RSHIFT    shift, and go to state 46
+    LSHIFT    shift, and go to state 47
+    ADD       shift, and go to state 48
+    SUB       shift, and go to state 49
+    DASS      shift, and go to state 50
+    MASS      shift, and go to state 51
+    AASS      shift, and go to state 52
+    SASS      shift, and go to state 53
+    ASS       shift, and go to state 54
+    MORE      shift, and go to state 55
+    LESS      shift, and go to state 56
+    MEQUAL    shift, and go to state 57
+    LEQUAL    shift, and go to state 58
+    EQUAL     shift, and go to state 59
+    REM       shift, and go to state 60
+    NOTEQUAL  shift, and go to state 61
+
+
+State 28
+
+    9 operations: OBRACE operations EBRACE .
+
+    $default  reduce using rule 9 (operations)
+
+
+State 29
+
+   14 operat: PRINT VAR .
+
+    $default  reduce using rule 14 (operat)
+
+
+State 30
+
+   15 operat: PRINT NUMBER .
+
+    $default  reduce using rule 15 (operat)
+
+
+State 31
+
+   17 exprat: exprat . ADD exprat
+   18       | exprat . SUB exprat
+   19       | exprat . MUL exprat
+   20       | exprat . DEV exprat
+   21       | exprat . REM exprat
+   22       | exprat . INC
+   23       | exprat . DEC
+   24       | INC exprat .
+   26       | exprat . RSHIFT exprat
+   27       | exprat . LSHIFT exprat
+   28       | exprat . MORE exprat
+   29       | exprat . LESS exprat
+   30       | exprat . MEQUAL exprat
+   31       | exprat . LEQUAL exprat
+   32       | exprat . EQUAL exprat
+   33       | exprat . NOTEQUAL exprat
+   34       | exprat . BOR exprat
+   35       | exprat . BAND exprat
+   36       | exprat . OR exprat
+   37       | exprat . AND exprat
+   38       | exprat . DASS exprat
+   39       | exprat . MASS exprat
+   40       | exprat . AASS exprat
+   41       | exprat . SASS exprat
+   42       | exprat . ASS exprat
+
+    $default  reduce using rule 24 (exprat)
+
+
+State 32
+
+   17 exprat: exprat . ADD exprat
+   18       | exprat . SUB exprat
+   19       | exprat . MUL exprat
+   20       | exprat . DEV exprat
+   21       | exprat . REM exprat
+   22       | exprat . INC
+   23       | exprat . DEC
+   25       | DEC exprat .
+   26       | exprat . RSHIFT exprat
+   27       | exprat . LSHIFT exprat
+   28       | exprat . MORE exprat
+   29       | exprat . LESS exprat
+   30       | exprat . MEQUAL exprat
+   31       | exprat . LEQUAL exprat
+   32       | exprat . EQUAL exprat
+   33       | exprat . NOTEQUAL exprat
+   34       | exprat . BOR exprat
+   35       | exprat . BAND exprat
+   36       | exprat . OR exprat
+   37       | exprat . AND exprat
+   38       | exprat . DASS exprat
+   39       | exprat . MASS exprat
+   40       | exprat . AASS exprat
+   41       | exprat . SASS exprat
+   42       | exprat . ASS exprat
+
+    $default  reduce using rule 25 (exprat)
+
+
+State 33
+
+   16 exprat: OPEN exprat . END
+   17       | exprat . ADD exprat
+   18       | exprat . SUB exprat
+   19       | exprat . MUL exprat
+   20       | exprat . DEV exprat
+   21       | exprat . REM exprat
+   22       | exprat . INC
+   23       | exprat . DEC
+   26       | exprat . RSHIFT exprat
+   27       | exprat . LSHIFT exprat
+   28       | exprat . MORE exprat
+   29       | exprat . LESS exprat
+   30       | exprat . MEQUAL exprat
+   31       | exprat . LEQUAL exprat
+   32       | exprat . EQUAL exprat
+   33       | exprat . NOTEQUAL exprat
+   34       | exprat . BOR exprat
+   35       | exprat . BAND exprat
+   36       | exprat . OR exprat
+   37       | exprat . AND exprat
+   38       | exprat . DASS exprat
+   39       | exprat . MASS exprat
+   40       | exprat . AASS exprat
+   41       | exprat . SASS exprat
+   42       | exprat . ASS exprat
+
+    INC       shift, and go to state 38
+    DEC       shift, and go to state 39
+    OR        shift, and go to state 40
+    AND       shift, and go to state 41
+    END       shift, and go to state 64
+    MUL       shift, and go to state 42
+    DEV       shift, and go to state 43
+    BOR       shift, and go to state 44
+    BAND      shift, and go to state 45
+    RSHIFT    shift, and go to state 46
+    LSHIFT    shift, and go to state 47
+    ADD       shift, and go to state 48
+    SUB       shift, and go to state 49
+    DASS      shift, and go to state 50
+    MASS      shift, and go to state 51
+    AASS      shift, and go to state 52
+    SASS      shift, and go to state 53
+    ASS       shift, and go to state 54
+    MORE      shift, and go to state 55
+    LESS      shift, and go to state 56
+    MEQUAL    shift, and go to state 57
+    LEQUAL    shift, and go to state 58
+    EQUAL     shift, and go to state 59
+    REM       shift, and go to state 60
+    NOTEQUAL  shift, and go to state 61
+
+
+State 34
+
+   17 exprat: exprat . ADD exprat
+   18       | exprat . SUB exprat
+   19       | exprat . MUL exprat
+   20       | exprat . DEV exprat
+   21       | exprat . REM exprat
+   22       | exprat . INC
+   23       | exprat . DEC
+   26       | exprat . RSHIFT exprat
+   27       | exprat . LSHIFT exprat
+   28       | exprat . MORE exprat
+   29       | exprat . LESS exprat
+   30       | exprat . MEQUAL exprat
+   31       | exprat . LEQUAL exprat
+   32       | exprat . EQUAL exprat
+   33       | exprat . NOTEQUAL exprat
+   34       | exprat . BOR exprat
+   35       | exprat . BAND exprat
+   36       | exprat . OR exprat
+   37       | exprat . AND exprat
+   38       | exprat . DASS exprat
+   39       | exprat . MASS exprat
+   40       | exprat . AASS exprat
+   41       | exprat . SASS exprat
+   42       | exprat . ASS exprat
+   43       | ADD exprat .
+
+    $default  reduce using rule 43 (exprat)
+
+
+State 35
+
+   17 exprat: exprat . ADD exprat
+   18       | exprat . SUB exprat
+   19       | exprat . MUL exprat
+   20       | exprat . DEV exprat
+   21       | exprat . REM exprat
+   22       | exprat . INC
+   23       | exprat . DEC
+   26       | exprat . RSHIFT exprat
+   27       | exprat . LSHIFT exprat
+   28       | exprat . MORE exprat
+   29       | exprat . LESS exprat
+   30       | exprat . MEQUAL exprat
+   31       | exprat . LEQUAL exprat
+   32       | exprat . EQUAL exprat
+   33       | exprat . NOTEQUAL exprat
+   34       | exprat . BOR exprat
+   35       | exprat . BAND exprat
+   36       | exprat . OR exprat
+   37       | exprat . AND exprat
+   38       | exprat . DASS exprat
+   39       | exprat . MASS exprat
+   40       | exprat . AASS exprat
+   41       | exprat . SASS exprat
+   42       | exprat . ASS exprat
+   44       | SUB exprat .
+
+    $default  reduce using rule 44 (exprat)
+
+
+State 36
+
+   10 semicolon: SEMICOLON .
+
+    $default  reduce using rule 10 (semicolon)
+
+
+State 37
+
+    8 operations: operations operat semicolon .
+   11 semicolon: semicolon . SEMICOLON
+
+    SEMICOLON  shift, and go to state 65
+
+    $default  reduce using rule 8 (operations)
+
+
+State 38
+
+   22 exprat: exprat INC .
+
+    $default  reduce using rule 22 (exprat)
+
+
+State 39
+
+   23 exprat: exprat DEC .
+
+    $default  reduce using rule 23 (exprat)
+
+
+State 40
+
+   36 exprat: exprat OR . exprat
+
+    VAR     shift, and go to state 16
+    NUMBER  shift, and go to state 17
+    INC     shift, and go to state 18
+    DEC     shift, and go to state 19
+    OPEN    shift, and go to state 20
+    ADD     shift, and go to state 21
+    SUB     shift, and go to state 22
+
+    exprat  go to state 66
+    numvar  go to state 25
+
+
+State 41
+
+   37 exprat: exprat AND . exprat
+
+    VAR     shift, and go to state 16
+    NUMBER  shift, and go to state 17
+    INC     shift, and go to state 18
+    DEC     shift, and go to state 19
+    OPEN    shift, and go to state 20
+    ADD     shift, and go to state 21
+    SUB     shift, and go to state 22
+
+    exprat  go to state 67
+    numvar  go to state 25
+
+
+State 42
+
+   19 exprat: exprat MUL . exprat
+
+    VAR     shift, and go to state 16
+    NUMBER  shift, and go to state 17
+    INC     shift, and go to state 18
+    DEC     shift, and go to state 19
+    OPEN    shift, and go to state 20
+    ADD     shift, and go to state 21
+    SUB     shift, and go to state 22
+
+    exprat  go to state 68
+    numvar  go to state 25
+
+
+State 43
+
+   20 exprat: exprat DEV . exprat
+
+    VAR     shift, and go to state 16
+    NUMBER  shift, and go to state 17
+    INC     shift, and go to state 18
+    DEC     shift, and go to state 19
+    OPEN    shift, and go to state 20
+    ADD     shift, and go to state 21
+    SUB     shift, and go to state 22
+
+    exprat  go to state 69
+    numvar  go to state 25
+
+
+State 44
+
+   34 exprat: exprat BOR . exprat
+
+    VAR     shift, and go to state 16
+    NUMBER  shift, and go to state 17
+    INC     shift, and go to state 18
+    DEC     shift, and go to state 19
+    OPEN    shift, and go to state 20
+    ADD     shift, and go to state 21
+    SUB     shift, and go to state 22
+
+    exprat  go to state 70
+    numvar  go to state 25
+
+
+State 45
+
+   35 exprat: exprat BAND . exprat
+
+    VAR     shift, and go to state 16
+    NUMBER  shift, and go to state 17
+    INC     shift, and go to state 18
+    DEC     shift, and go to state 19
+    OPEN    shift, and go to state 20
+    ADD     shift, and go to state 21
+    SUB     shift, and go to state 22
+
+    exprat  go to state 71
+    numvar  go to state 25
+
+
+State 46
+
+   26 exprat: exprat RSHIFT . exprat
+
+    VAR     shift, and go to state 16
+    NUMBER  shift, and go to state 17
+    INC     shift, and go to state 18
+    DEC     shift, and go to state 19
+    OPEN    shift, and go to state 20
+    ADD     shift, and go to state 21
+    SUB     shift, and go to state 22
+
+    exprat  go to state 72
+    numvar  go to state 25
+
+
+State 47
+
+   27 exprat: exprat LSHIFT . exprat
+
+    VAR     shift, and go to state 16
+    NUMBER  shift, and go to state 17
+    INC     shift, and go to state 18
+    DEC     shift, and go to state 19
+    OPEN    shift, and go to state 20
+    ADD     shift, and go to state 21
+    SUB     shift, and go to state 22
+
+    exprat  go to state 73
+    numvar  go to state 25
+
+
+State 48
+
+   17 exprat: exprat ADD . exprat
+
+    VAR     shift, and go to state 16
+    NUMBER  shift, and go to state 17
+    INC     shift, and go to state 18
+    DEC     shift, and go to state 19
+    OPEN    shift, and go to state 20
+    ADD     shift, and go to state 21
+    SUB     shift, and go to state 22
+
+    exprat  go to state 74
+    numvar  go to state 25
+
+
+State 49
+
+   18 exprat: exprat SUB . exprat
+
+    VAR     shift, and go to state 16
+    NUMBER  shift, and go to state 17
+    INC     shift, and go to state 18
+    DEC     shift, and go to state 19
+    OPEN    shift, and go to state 20
+    ADD     shift, and go to state 21
+    SUB     shift, and go to state 22
+
+    exprat  go to state 75
+    numvar  go to state 25
+
+
+State 50
+
+   38 exprat: exprat DASS . exprat
+
+    VAR     shift, and go to state 16
+    NUMBER  shift, and go to state 17
+    INC     shift, and go to state 18
+    DEC     shift, and go to state 19
+    OPEN    shift, and go to state 20
+    ADD     shift, and go to state 21
+    SUB     shift, and go to state 22
+
+    exprat  go to state 76
+    numvar  go to state 25
+
+
+State 51
+
+   39 exprat: exprat MASS . exprat
+
+    VAR     shift, and go to state 16
+    NUMBER  shift, and go to state 17
+    INC     shift, and go to state 18
+    DEC     shift, and go to state 19
+    OPEN    shift, and go to state 20
+    ADD     shift, and go to state 21
+    SUB     shift, and go to state 22
+
+    exprat  go to state 77
+    numvar  go to state 25
+
+
+State 52
+
+   40 exprat: exprat AASS . exprat
+
+    VAR     shift, and go to state 16
+    NUMBER  shift, and go to state 17
+    INC     shift, and go to state 18
+    DEC     shift, and go to state 19
+    OPEN    shift, and go to state 20
+    ADD     shift, and go to state 21
+    SUB     shift, and go to state 22
+
+    exprat  go to state 78
+    numvar  go to state 25
+
+
+State 53
+
+   41 exprat: exprat SASS . exprat
+
+    VAR     shift, and go to state 16
+    NUMBER  shift, and go to state 17
+    INC     shift, and go to state 18
+    DEC     shift, and go to state 19
+    OPEN    shift, and go to state 20
+    ADD     shift, and go to state 21
+    SUB     shift, and go to state 22
+
+    exprat  go to state 79
+    numvar  go to state 25
+
+
+State 54
+
+   42 exprat: exprat ASS . exprat
+
+    VAR     shift, and go to state 16
+    NUMBER  shift, and go to state 17
+    INC     shift, and go to state 18
+    DEC     shift, and go to state 19
+    OPEN    shift, and go to state 20
+    ADD     shift, and go to state 21
+    SUB     shift, and go to state 22
+
+    exprat  go to state 80
+    numvar  go to state 25
+
+
+State 55
+
+   28 exprat: exprat MORE . exprat
+
+    VAR     shift, and go to state 16
+    NUMBER  shift, and go to state 17
+    INC     shift, and go to state 18
+    DEC     shift, and go to state 19
+    OPEN    shift, and go to state 20
+    ADD     shift, and go to state 21
+    SUB     shift, and go to state 22
+
+    exprat  go to state 81
+    numvar  go to state 25
+
+
+State 56
+
+   29 exprat: exprat LESS . exprat
+
+    VAR     shift, and go to state 16
+    NUMBER  shift, and go to state 17
+    INC     shift, and go to state 18
+    DEC     shift, and go to state 19
+    OPEN    shift, and go to state 20
+    ADD     shift, and go to state 21
+    SUB     shift, and go to state 22
+
+    exprat  go to state 82
+    numvar  go to state 25
+
+
+State 57
+
+   30 exprat: exprat MEQUAL . exprat
+
+    VAR     shift, and go to state 16
+    NUMBER  shift, and go to state 17
+    INC     shift, and go to state 18
+    DEC     shift, and go to state 19
+    OPEN    shift, and go to state 20
+    ADD     shift, and go to state 21
+    SUB     shift, and go to state 22
+
+    exprat  go to state 83
+    numvar  go to state 25
+
+
+State 58
+
+   31 exprat: exprat LEQUAL . exprat
+
+    VAR     shift, and go to state 16
+    NUMBER  shift, and go to state 17
+    INC     shift, and go to state 18
+    DEC     shift, and go to state 19
+    OPEN    shift, and go to state 20
+    ADD     shift, and go to state 21
+    SUB     shift, and go to state 22
+
+    exprat  go to state 84
+    numvar  go to state 25
+
+
+State 59
+
+   32 exprat: exprat EQUAL . exprat
+
+    VAR     shift, and go to state 16
+    NUMBER  shift, and go to state 17
+    INC     shift, and go to state 18
+    DEC     shift, and go to state 19
+    OPEN    shift, and go to state 20
+    ADD     shift, and go to state 21
+    SUB     shift, and go to state 22
+
+    exprat  go to state 85
+    numvar  go to state 25
+
+
+State 60
+
+   21 exprat: exprat REM . exprat
+
+    VAR     shift, and go to state 16
+    NUMBER  shift, and go to state 17
+    INC     shift, and go to state 18
+    DEC     shift, and go to state 19
+    OPEN    shift, and go to state 20
+    ADD     shift, and go to state 21
+    SUB     shift, and go to state 22
+
+    exprat  go to state 86
+    numvar  go to state 25
+
+
+State 61
+
+   33 exprat: exprat NOTEQUAL . exprat
+
+    VAR     shift, and go to state 16
+    NUMBER  shift, and go to state 17
+    INC     shift, and go to state 18
+    DEC     shift, and go to state 19
+    OPEN    shift, and go to state 20
+    ADD     shift, and go to state 21
+    SUB     shift, and go to state 22
+
+    exprat  go to state 87
+    numvar  go to state 25
+
+
+State 62
+
+   48 condition: IF OPEN exprat END . body other
+
+    IF      shift, and go to state 3
+    WHILE   shift, and go to state 4
+    PRINT   shift, and go to state 14
+    RETURN  shift, and go to state 15
+    VAR     shift, and go to state 16
+    NUMBER  shift, and go to state 17
+    INC     shift, and go to state 18
+    DEC     shift, and go to state 19
+    OPEN    shift, and go to state 20
+    OBRACE  shift, and go to state 88
+    ADD     shift, and go to state 21
+    SUB     shift, and go to state 22
+
+    operat     go to state 89
+    exprat     go to state 24
+    numvar     go to state 25
+    condition  go to state 90
+    body       go to state 91
+    cycle      go to state 92
+
+
+State 63
+
+   56 cycle: WHILE OPEN exprat END . body
+
+    IF      shift, and go to state 3
+    WHILE   shift, and go to state 4
+    PRINT   shift, and go to state 14
+    RETURN  shift, and go to state 15
+    VAR     shift, and go to state 16
+    NUMBER  shift, and go to state 17
+    INC     shift, and go to state 18
+    DEC     shift, and go to state 19
+    OPEN    shift, and go to state 20
+    OBRACE  shift, and go to state 88
+    ADD     shift, and go to state 21
+    SUB     shift, and go to state 22
+
+    operat     go to state 89
+    exprat     go to state 24
+    numvar     go to state 25
+    condition  go to state 90
+    body       go to state 93
+    cycle      go to state 92
+
+
+State 64
+
+   16 exprat: OPEN exprat END .
+
+    $default  reduce using rule 16 (exprat)
+
+
+State 65
+
+   11 semicolon: semicolon SEMICOLON .
+
+    $default  reduce using rule 11 (semicolon)
+
+
+State 66
+
+   17 exprat: exprat . ADD exprat
+   18       | exprat . SUB exprat
+   19       | exprat . MUL exprat
+   20       | exprat . DEV exprat
+   21       | exprat . REM exprat
+   22       | exprat . INC
+   23       | exprat . DEC
+   26       | exprat . RSHIFT exprat
+   27       | exprat . LSHIFT exprat
+   28       | exprat . MORE exprat
+   29       | exprat . LESS exprat
+   30       | exprat . MEQUAL exprat
+   31       | exprat . LEQUAL exprat
+   32       | exprat . EQUAL exprat
+   33       | exprat . NOTEQUAL exprat
+   34       | exprat . BOR exprat
+   35       | exprat . BAND exprat
+   36       | exprat . OR exprat
+   36       | exprat OR exprat .
+   37       | exprat . AND exprat
+   38       | exprat . DASS exprat
+   39       | exprat . MASS exprat
+   40       | exprat . AASS exprat
+   41       | exprat . SASS exprat
+   42       | exprat . ASS exprat
+
+    INC     shift, and go to state 38
+    DEC     shift, and go to state 39
+    MUL     shift, and go to state 42
+    DEV     shift, and go to state 43
+    RSHIFT  shift, and go to state 46
+    LSHIFT  shift, and go to state 47
+    ADD     shift, and go to state 48
+    SUB     shift, and go to state 49
+    REM     shift, and go to state 60
+
+    $default  reduce using rule 36 (exprat)
+
+
+State 67
+
+   17 exprat: exprat . ADD exprat
+   18       | exprat . SUB exprat
+   19       | exprat . MUL exprat
+   20       | exprat . DEV exprat
+   21       | exprat . REM exprat
+   22       | exprat . INC
+   23       | exprat . DEC
+   26       | exprat . RSHIFT exprat
+   27       | exprat . LSHIFT exprat
+   28       | exprat . MORE exprat
+   29       | exprat . LESS exprat
+   30       | exprat . MEQUAL exprat
+   31       | exprat . LEQUAL exprat
+   32       | exprat . EQUAL exprat
+   33       | exprat . NOTEQUAL exprat
+   34       | exprat . BOR exprat
+   35       | exprat . BAND exprat
+   36       | exprat . OR exprat
+   37       | exprat . AND exprat
+   37       | exprat AND exprat .
+   38       | exprat . DASS exprat
+   39       | exprat . MASS exprat
+   40       | exprat . AASS exprat
+   41       | exprat . SASS exprat
+   42       | exprat . ASS exprat
+
+    INC     shift, and go to state 38
+    DEC     shift, and go to state 39
+    MUL     shift, and go to state 42
+    DEV     shift, and go to state 43
+    RSHIFT  shift, and go to state 46
+    LSHIFT  shift, and go to state 47
+    ADD     shift, and go to state 48
+    SUB     shift, and go to state 49
+    REM     shift, and go to state 60
+
+    $default  reduce using rule 37 (exprat)
+
+
+State 68
+
+   17 exprat: exprat . ADD exprat
+   18       | exprat . SUB exprat
+   19       | exprat . MUL exprat
+   19       | exprat MUL exprat .
+   20       | exprat . DEV exprat
+   21       | exprat . REM exprat
+   22       | exprat . INC
+   23       | exprat . DEC
+   26       | exprat . RSHIFT exprat
+   27       | exprat . LSHIFT exprat
+   28       | exprat . MORE exprat
+   29       | exprat . LESS exprat
+   30       | exprat . MEQUAL exprat
+   31       | exprat . LEQUAL exprat
+   32       | exprat . EQUAL exprat
+   33       | exprat . NOTEQUAL exprat
+   34       | exprat . BOR exprat
+   35       | exprat . BAND exprat
+   36       | exprat . OR exprat
+   37       | exprat . AND exprat
+   38       | exprat . DASS exprat
+   39       | exprat . MASS exprat
+   40       | exprat . AASS exprat
+   41       | exprat . SASS exprat
+   42       | exprat . ASS exprat
+
+    INC  shift, and go to state 38
+    DEC  shift, and go to state 39
+
+    $default  reduce using rule 19 (exprat)
+
+
+State 69
+
+   17 exprat: exprat . ADD exprat
+   18       | exprat . SUB exprat
+   19       | exprat . MUL exprat
+   20       | exprat . DEV exprat
+   20       | exprat DEV exprat .
+   21       | exprat . REM exprat
+   22       | exprat . INC
+   23       | exprat . DEC
+   26       | exprat . RSHIFT exprat
+   27       | exprat . LSHIFT exprat
+   28       | exprat . MORE exprat
+   29       | exprat . LESS exprat
+   30       | exprat . MEQUAL exprat
+   31       | exprat . LEQUAL exprat
+   32       | exprat . EQUAL exprat
+   33       | exprat . NOTEQUAL exprat
+   34       | exprat . BOR exprat
+   35       | exprat . BAND exprat
+   36       | exprat . OR exprat
+   37       | exprat . AND exprat
+   38       | exprat . DASS exprat
+   39       | exprat . MASS exprat
+   40       | exprat . AASS exprat
+   41       | exprat . SASS exprat
+   42       | exprat . ASS exprat
+
+    INC  shift, and go to state 38
+    DEC  shift, and go to state 39
+
+    $default  reduce using rule 20 (exprat)
+
+
+State 70
+
+   17 exprat: exprat . ADD exprat
+   18       | exprat . SUB exprat
+   19       | exprat . MUL exprat
+   20       | exprat . DEV exprat
+   21       | exprat . REM exprat
+   22       | exprat . INC
+   23       | exprat . DEC
+   26       | exprat . RSHIFT exprat
+   27       | exprat . LSHIFT exprat
+   28       | exprat . MORE exprat
+   29       | exprat . LESS exprat
+   30       | exprat . MEQUAL exprat
+   31       | exprat . LEQUAL exprat
+   32       | exprat . EQUAL exprat
+   33       | exprat . NOTEQUAL exprat
+   34       | exprat . BOR exprat
+   34       | exprat BOR exprat .
+   35       | exprat . BAND exprat
+   36       | exprat . OR exprat
+   37       | exprat . AND exprat
+   38       | exprat . DASS exprat
+   39       | exprat . MASS exprat
+   40       | exprat . AASS exprat
+   41       | exprat . SASS exprat
+   42       | exprat . ASS exprat
+
+    INC       shift, and go to state 38
+    DEC       shift, and go to state 39
+    OR        shift, and go to state 40
+    AND       shift, and go to state 41
+    MUL       shift, and go to state 42
+    DEV       shift, and go to state 43
+    RSHIFT    shift, and go to state 46
+    LSHIFT    shift, and go to state 47
+    ADD       shift, and go to state 48
+    SUB       shift, and go to state 49
+    MORE      shift, and go to state 55
+    LESS      shift, and go to state 56
+    MEQUAL    shift, and go to state 57
+    LEQUAL    shift, and go to state 58
+    EQUAL     shift, and go to state 59
+    REM       shift, and go to state 60
+    NOTEQUAL  shift, and go to state 61
+
+    $default  reduce using rule 34 (exprat)
+
+
+State 71
+
+   17 exprat: exprat . ADD exprat
+   18       | exprat . SUB exprat
+   19       | exprat . MUL exprat
+   20       | exprat . DEV exprat
+   21       | exprat . REM exprat
+   22       | exprat . INC
+   23       | exprat . DEC
+   26       | exprat . RSHIFT exprat
+   27       | exprat . LSHIFT exprat
+   28       | exprat . MORE exprat
+   29       | exprat . LESS exprat
+   30       | exprat . MEQUAL exprat
+   31       | exprat . LEQUAL exprat
+   32       | exprat . EQUAL exprat
+   33       | exprat . NOTEQUAL exprat
+   34       | exprat . BOR exprat
+   35       | exprat . BAND exprat
+   35       | exprat BAND exprat .
+   36       | exprat . OR exprat
+   37       | exprat . AND exprat
+   38       | exprat . DASS exprat
+   39       | exprat . MASS exprat
+   40       | exprat . AASS exprat
+   41       | exprat . SASS exprat
+   42       | exprat . ASS exprat
+
+    INC       shift, and go to state 38
+    DEC       shift, and go to state 39
+    OR        shift, and go to state 40
+    AND       shift, and go to state 41
+    MUL       shift, and go to state 42
+    DEV       shift, and go to state 43
+    RSHIFT    shift, and go to state 46
+    LSHIFT    shift, and go to state 47
+    ADD       shift, and go to state 48
+    SUB       shift, and go to state 49
+    MORE      shift, and go to state 55
+    LESS      shift, and go to state 56
+    MEQUAL    shift, and go to state 57
+    LEQUAL    shift, and go to state 58
+    EQUAL     shift, and go to state 59
+    REM       shift, and go to state 60
+    NOTEQUAL  shift, and go to state 61
+
+    $default  reduce using rule 35 (exprat)
+
+
+State 72
+
+   17 exprat: exprat . ADD exprat
+   18       | exprat . SUB exprat
+   19       | exprat . MUL exprat
+   20       | exprat . DEV exprat
+   21       | exprat . REM exprat
+   22       | exprat . INC
+   23       | exprat . DEC
+   26       | exprat . RSHIFT exprat
+   26       | exprat RSHIFT exprat .
+   27       | exprat . LSHIFT exprat
+   28       | exprat . MORE exprat
+   29       | exprat . LESS exprat
+   30       | exprat . MEQUAL exprat
+   31       | exprat . LEQUAL exprat
+   32       | exprat . EQUAL exprat
+   33       | exprat . NOTEQUAL exprat
+   34       | exprat . BOR exprat
+   35       | exprat . BAND exprat
+   36       | exprat . OR exprat
+   37       | exprat . AND exprat
+   38       | exprat . DASS exprat
+   39       | exprat . MASS exprat
+   40       | exprat . AASS exprat
+   41       | exprat . SASS exprat
+   42       | exprat . ASS exprat
+
+    INC  shift, and go to state 38
+    DEC  shift, and go to state 39
+    MUL  shift, and go to state 42
+    DEV  shift, and go to state 43
+    ADD  shift, and go to state 48
+    SUB  shift, and go to state 49
+    REM  shift, and go to state 60
+
+    $default  reduce using rule 26 (exprat)
+
+
+State 73
+
+   17 exprat: exprat . ADD exprat
+   18       | exprat . SUB exprat
+   19       | exprat . MUL exprat
+   20       | exprat . DEV exprat
+   21       | exprat . REM exprat
+   22       | exprat . INC
+   23       | exprat . DEC
+   26       | exprat . RSHIFT exprat
+   27       | exprat . LSHIFT exprat
+   27       | exprat LSHIFT exprat .
+   28       | exprat . MORE exprat
+   29       | exprat . LESS exprat
+   30       | exprat . MEQUAL exprat
+   31       | exprat . LEQUAL exprat
+   32       | exprat . EQUAL exprat
+   33       | exprat . NOTEQUAL exprat
+   34       | exprat . BOR exprat
+   35       | exprat . BAND exprat
+   36       | exprat . OR exprat
+   37       | exprat . AND exprat
+   38       | exprat . DASS exprat
+   39       | exprat . MASS exprat
+   40       | exprat . AASS exprat
+   41       | exprat . SASS exprat
+   42       | exprat . ASS exprat
+
+    INC  shift, and go to state 38
+    DEC  shift, and go to state 39
+    MUL  shift, and go to state 42
+    DEV  shift, and go to state 43
+    ADD  shift, and go to state 48
+    SUB  shift, and go to state 49
+    REM  shift, and go to state 60
+
+    $default  reduce using rule 27 (exprat)
+
+
+State 74
+
+   17 exprat: exprat . ADD exprat
+   17       | exprat ADD exprat .
+   18       | exprat . SUB exprat
+   19       | exprat . MUL exprat
+   20       | exprat . DEV exprat
+   21       | exprat . REM exprat
+   22       | exprat . INC
+   23       | exprat . DEC
+   26       | exprat . RSHIFT exprat
+   27       | exprat . LSHIFT exprat
+   28       | exprat . MORE exprat
+   29       | exprat . LESS exprat
+   30       | exprat . MEQUAL exprat
+   31       | exprat . LEQUAL exprat
+   32       | exprat . EQUAL exprat
+   33       | exprat . NOTEQUAL exprat
+   34       | exprat . BOR exprat
+   35       | exprat . BAND exprat
+   36       | exprat . OR exprat
+   37       | exprat . AND exprat
+   38       | exprat . DASS exprat
+   39       | exprat . MASS exprat
+   40       | exprat . AASS exprat
+   41       | exprat . SASS exprat
+   42       | exprat . ASS exprat
+
+    INC  shift, and go to state 38
+    DEC  shift, and go to state 39
+    MUL  shift, and go to state 42
+    DEV  shift, and go to state 43
+    REM  shift, and go to state 60
+
+    $default  reduce using rule 17 (exprat)
+
+
+State 75
+
+   17 exprat: exprat . ADD exprat
+   18       | exprat . SUB exprat
+   18       | exprat SUB exprat .
+   19       | exprat . MUL exprat
+   20       | exprat . DEV exprat
+   21       | exprat . REM exprat
+   22       | exprat . INC
+   23       | exprat . DEC
+   26       | exprat . RSHIFT exprat
+   27       | exprat . LSHIFT exprat
+   28       | exprat . MORE exprat
+   29       | exprat . LESS exprat
+   30       | exprat . MEQUAL exprat
+   31       | exprat . LEQUAL exprat
+   32       | exprat . EQUAL exprat
+   33       | exprat . NOTEQUAL exprat
+   34       | exprat . BOR exprat
+   35       | exprat . BAND exprat
+   36       | exprat . OR exprat
+   37       | exprat . AND exprat
+   38       | exprat . DASS exprat
+   39       | exprat . MASS exprat
+   40       | exprat . AASS exprat
+   41       | exprat . SASS exprat
+   42       | exprat . ASS exprat
+
+    INC  shift, and go to state 38
+    DEC  shift, and go to state 39
+    MUL  shift, and go to state 42
+    DEV  shift, and go to state 43
+    REM  shift, and go to state 60
+
+    $default  reduce using rule 18 (exprat)
+
+
+State 76
+
+   17 exprat: exprat . ADD exprat
+   18       | exprat . SUB exprat
+   19       | exprat . MUL exprat
+   20       | exprat . DEV exprat
+   21       | exprat . REM exprat
+   22       | exprat . INC
+   23       | exprat . DEC
+   26       | exprat . RSHIFT exprat
+   27       | exprat . LSHIFT exprat
+   28       | exprat . MORE exprat
+   29       | exprat . LESS exprat
+   30       | exprat . MEQUAL exprat
+   31       | exprat . LEQUAL exprat
+   32       | exprat . EQUAL exprat
+   33       | exprat . NOTEQUAL exprat
+   34       | exprat . BOR exprat
+   35       | exprat . BAND exprat
+   36       | exprat . OR exprat
+   37       | exprat . AND exprat
+   38       | exprat . DASS exprat
+   38       | exprat DASS exprat .
+   39       | exprat . MASS exprat
+   40       | exprat . AASS exprat
+   41       | exprat . SASS exprat
+   42       | exprat . ASS exprat
+
+    INC       shift, and go to state 38
+    DEC       shift, and go to state 39
+    OR        shift, and go to state 40
+    AND       shift, and go to state 41
+    MUL       shift, and go to state 42
+    DEV       shift, and go to state 43
+    BOR       shift, and go to state 44
+    BAND      shift, and go to state 45
+    RSHIFT    shift, and go to state 46
+    LSHIFT    shift, and go to state 47
+    ADD       shift, and go to state 48
+    SUB       shift, and go to state 49
+    DASS      shift, and go to state 50
+    MASS      shift, and go to state 51
+    AASS      shift, and go to state 52
+    SASS      shift, and go to state 53
+    ASS       shift, and go to state 54
+    MORE      shift, and go to state 55
+    LESS      shift, and go to state 56
+    MEQUAL    shift, and go to state 57
+    LEQUAL    shift, and go to state 58
+    EQUAL     shift, and go to state 59
+    REM       shift, and go to state 60
+    NOTEQUAL  shift, and go to state 61
+
+    $default  reduce using rule 38 (exprat)
+
+
+State 77
+
+   17 exprat: exprat . ADD exprat
+   18       | exprat . SUB exprat
+   19       | exprat . MUL exprat
+   20       | exprat . DEV exprat
+   21       | exprat . REM exprat
+   22       | exprat . INC
+   23       | exprat . DEC
+   26       | exprat . RSHIFT exprat
+   27       | exprat . LSHIFT exprat
+   28       | exprat . MORE exprat
+   29       | exprat . LESS exprat
+   30       | exprat . MEQUAL exprat
+   31       | exprat . LEQUAL exprat
+   32       | exprat . EQUAL exprat
+   33       | exprat . NOTEQUAL exprat
+   34       | exprat . BOR exprat
+   35       | exprat . BAND exprat
+   36       | exprat . OR exprat
+   37       | exprat . AND exprat
+   38       | exprat . DASS exprat
+   39       | exprat . MASS exprat
+   39       | exprat MASS exprat .
+   40       | exprat . AASS exprat
+   41       | exprat . SASS exprat
+   42       | exprat . ASS exprat
+
+    INC       shift, and go to state 38
+    DEC       shift, and go to state 39
+    OR        shift, and go to state 40
+    AND       shift, and go to state 41
+    MUL       shift, and go to state 42
+    DEV       shift, and go to state 43
+    BOR       shift, and go to state 44
+    BAND      shift, and go to state 45
+    RSHIFT    shift, and go to state 46
+    LSHIFT    shift, and go to state 47
+    ADD       shift, and go to state 48
+    SUB       shift, and go to state 49
+    DASS      shift, and go to state 50
+    MASS      shift, and go to state 51
+    AASS      shift, and go to state 52
+    SASS      shift, and go to state 53
+    ASS       shift, and go to state 54
+    MORE      shift, and go to state 55
+    LESS      shift, and go to state 56
+    MEQUAL    shift, and go to state 57
+    LEQUAL    shift, and go to state 58
+    EQUAL     shift, and go to state 59
+    REM       shift, and go to state 60
+    NOTEQUAL  shift, and go to state 61
+
+    $default  reduce using rule 39 (exprat)
+
+
+State 78
+
+   17 exprat: exprat . ADD exprat
+   18       | exprat . SUB exprat
+   19       | exprat . MUL exprat
+   20       | exprat . DEV exprat
+   21       | exprat . REM exprat
+   22       | exprat . INC
+   23       | exprat . DEC
+   26       | exprat . RSHIFT exprat
+   27       | exprat . LSHIFT exprat
+   28       | exprat . MORE exprat
+   29       | exprat . LESS exprat
+   30       | exprat . MEQUAL exprat
+   31       | exprat . LEQUAL exprat
+   32       | exprat . EQUAL exprat
+   33       | exprat . NOTEQUAL exprat
+   34       | exprat . BOR exprat
+   35       | exprat . BAND exprat
+   36       | exprat . OR exprat
+   37       | exprat . AND exprat
+   38       | exprat . DASS exprat
+   39       | exprat . MASS exprat
+   40       | exprat . AASS exprat
+   40       | exprat AASS exprat .
+   41       | exprat . SASS exprat
+   42       | exprat . ASS exprat
+
+    INC       shift, and go to state 38
+    DEC       shift, and go to state 39
+    OR        shift, and go to state 40
+    AND       shift, and go to state 41
+    MUL       shift, and go to state 42
+    DEV       shift, and go to state 43
+    BOR       shift, and go to state 44
+    BAND      shift, and go to state 45
+    RSHIFT    shift, and go to state 46
+    LSHIFT    shift, and go to state 47
+    ADD       shift, and go to state 48
+    SUB       shift, and go to state 49
+    DASS      shift, and go to state 50
+    MASS      shift, and go to state 51
+    AASS      shift, and go to state 52
+    SASS      shift, and go to state 53
+    ASS       shift, and go to state 54
+    MORE      shift, and go to state 55
+    LESS      shift, and go to state 56
+    MEQUAL    shift, and go to state 57
+    LEQUAL    shift, and go to state 58
+    EQUAL     shift, and go to state 59
+    REM       shift, and go to state 60
+    NOTEQUAL  shift, and go to state 61
+
+    $default  reduce using rule 40 (exprat)
+
+
+State 79
+
+   17 exprat: exprat . ADD exprat
+   18       | exprat . SUB exprat
+   19       | exprat . MUL exprat
+   20       | exprat . DEV exprat
+   21       | exprat . REM exprat
+   22       | exprat . INC
+   23       | exprat . DEC
+   26       | exprat . RSHIFT exprat
+   27       | exprat . LSHIFT exprat
+   28       | exprat . MORE exprat
+   29       | exprat . LESS exprat
+   30       | exprat . MEQUAL exprat
+   31       | exprat . LEQUAL exprat
+   32       | exprat . EQUAL exprat
+   33       | exprat . NOTEQUAL exprat
+   34       | exprat . BOR exprat
+   35       | exprat . BAND exprat
+   36       | exprat . OR exprat
+   37       | exprat . AND exprat
+   38       | exprat . DASS exprat
+   39       | exprat . MASS exprat
+   40       | exprat . AASS exprat
+   41       | exprat . SASS exprat
+   41       | exprat SASS exprat .
+   42       | exprat . ASS exprat
+
+    INC       shift, and go to state 38
+    DEC       shift, and go to state 39
+    OR        shift, and go to state 40
+    AND       shift, and go to state 41
+    MUL       shift, and go to state 42
+    DEV       shift, and go to state 43
+    BOR       shift, and go to state 44
+    BAND      shift, and go to state 45
+    RSHIFT    shift, and go to state 46
+    LSHIFT    shift, and go to state 47
+    ADD       shift, and go to state 48
+    SUB       shift, and go to state 49
+    DASS      shift, and go to state 50
+    MASS      shift, and go to state 51
+    AASS      shift, and go to state 52
+    SASS      shift, and go to state 53
+    ASS       shift, and go to state 54
+    MORE      shift, and go to state 55
+    LESS      shift, and go to state 56
+    MEQUAL    shift, and go to state 57
+    LEQUAL    shift, and go to state 58
+    EQUAL     shift, and go to state 59
+    REM       shift, and go to state 60
+    NOTEQUAL  shift, and go to state 61
+
+    $default  reduce using rule 41 (exprat)
+
+
+State 80
+
+   17 exprat: exprat . ADD exprat
+   18       | exprat . SUB exprat
+   19       | exprat . MUL exprat
+   20       | exprat . DEV exprat
+   21       | exprat . REM exprat
+   22       | exprat . INC
+   23       | exprat . DEC
+   26       | exprat . RSHIFT exprat
+   27       | exprat . LSHIFT exprat
+   28       | exprat . MORE exprat
+   29       | exprat . LESS exprat
+   30       | exprat . MEQUAL exprat
+   31       | exprat . LEQUAL exprat
+   32       | exprat . EQUAL exprat
+   33       | exprat . NOTEQUAL exprat
+   34       | exprat . BOR exprat
+   35       | exprat . BAND exprat
+   36       | exprat . OR exprat
+   37       | exprat . AND exprat
+   38       | exprat . DASS exprat
+   39       | exprat . MASS exprat
+   40       | exprat . AASS exprat
+   41       | exprat . SASS exprat
+   42       | exprat . ASS exprat
+   42       | exprat ASS exprat .
+
+    INC       shift, and go to state 38
+    DEC       shift, and go to state 39
+    OR        shift, and go to state 40
+    AND       shift, and go to state 41
+    MUL       shift, and go to state 42
+    DEV       shift, and go to state 43
+    BOR       shift, and go to state 44
+    BAND      shift, and go to state 45
+    RSHIFT    shift, and go to state 46
+    LSHIFT    shift, and go to state 47
+    ADD       shift, and go to state 48
+    SUB       shift, and go to state 49
+    DASS      shift, and go to state 50
+    MASS      shift, and go to state 51
+    AASS      shift, and go to state 52
+    SASS      shift, and go to state 53
+    ASS       shift, and go to state 54
+    MORE      shift, and go to state 55
+    LESS      shift, and go to state 56
+    MEQUAL    shift, and go to state 57
+    LEQUAL    shift, and go to state 58
+    EQUAL     shift, and go to state 59
+    REM       shift, and go to state 60
+    NOTEQUAL  shift, and go to state 61
+
+    $default  reduce using rule 42 (exprat)
+
+
+State 81
+
+   17 exprat: exprat . ADD exprat
+   18       | exprat . SUB exprat
+   19       | exprat . MUL exprat
+   20       | exprat . DEV exprat
+   21       | exprat . REM exprat
+   22       | exprat . INC
+   23       | exprat . DEC
+   26       | exprat . RSHIFT exprat
+   27       | exprat . LSHIFT exprat
+   28       | exprat . MORE exprat
+   28       | exprat MORE exprat .
+   29       | exprat . LESS exprat
+   30       | exprat . MEQUAL exprat
+   31       | exprat . LEQUAL exprat
+   32       | exprat . EQUAL exprat
+   33       | exprat . NOTEQUAL exprat
+   34       | exprat . BOR exprat
+   35       | exprat . BAND exprat
+   36       | exprat . OR exprat
+   37       | exprat . AND exprat
+   38       | exprat . DASS exprat
+   39       | exprat . MASS exprat
+   40       | exprat . AASS exprat
+   41       | exprat . SASS exprat
+   42       | exprat . ASS exprat
+
+    INC     shift, and go to state 38
+    DEC     shift, and go to state 39
+    OR      shift, and go to state 40
+    AND     shift, and go to state 41
+    MUL     shift, and go to state 42
+    DEV     shift, and go to state 43
+    RSHIFT  shift, and go to state 46
+    LSHIFT  shift, and go to state 47
+    ADD     shift, and go to state 48
+    SUB     shift, and go to state 49
+    REM     shift, and go to state 60
+
+    $default  reduce using rule 28 (exprat)
+
+
+State 82
+
+   17 exprat: exprat . ADD exprat
+   18       | exprat . SUB exprat
+   19       | exprat . MUL exprat
+   20       | exprat . DEV exprat
+   21       | exprat . REM exprat
+   22       | exprat . INC
+   23       | exprat . DEC
+   26       | exprat . RSHIFT exprat
+   27       | exprat . LSHIFT exprat
+   28       | exprat . MORE exprat
+   29       | exprat . LESS exprat
+   29       | exprat LESS exprat .
+   30       | exprat . MEQUAL exprat
+   31       | exprat . LEQUAL exprat
+   32       | exprat . EQUAL exprat
+   33       | exprat . NOTEQUAL exprat
+   34       | exprat . BOR exprat
+   35       | exprat . BAND exprat
+   36       | exprat . OR exprat
+   37       | exprat . AND exprat
+   38       | exprat . DASS exprat
+   39       | exprat . MASS exprat
+   40       | exprat . AASS exprat
+   41       | exprat . SASS exprat
+   42       | exprat . ASS exprat
+
+    INC     shift, and go to state 38
+    DEC     shift, and go to state 39
+    OR      shift, and go to state 40
+    AND     shift, and go to state 41
+    MUL     shift, and go to state 42
+    DEV     shift, and go to state 43
+    RSHIFT  shift, and go to state 46
+    LSHIFT  shift, and go to state 47
+    ADD     shift, and go to state 48
+    SUB     shift, and go to state 49
+    REM     shift, and go to state 60
+
+    $default  reduce using rule 29 (exprat)
+
+
+State 83
+
+   17 exprat: exprat . ADD exprat
+   18       | exprat . SUB exprat
+   19       | exprat . MUL exprat
+   20       | exprat . DEV exprat
+   21       | exprat . REM exprat
+   22       | exprat . INC
+   23       | exprat . DEC
+   26       | exprat . RSHIFT exprat
+   27       | exprat . LSHIFT exprat
+   28       | exprat . MORE exprat
+   29       | exprat . LESS exprat
+   30       | exprat . MEQUAL exprat
+   30       | exprat MEQUAL exprat .
+   31       | exprat . LEQUAL exprat
+   32       | exprat . EQUAL exprat
+   33       | exprat . NOTEQUAL exprat
+   34       | exprat . BOR exprat
+   35       | exprat . BAND exprat
+   36       | exprat . OR exprat
+   37       | exprat . AND exprat
+   38       | exprat . DASS exprat
+   39       | exprat . MASS exprat
+   40       | exprat . AASS exprat
+   41       | exprat . SASS exprat
+   42       | exprat . ASS exprat
+
+    INC     shift, and go to state 38
+    DEC     shift, and go to state 39
+    OR      shift, and go to state 40
+    AND     shift, and go to state 41
+    MUL     shift, and go to state 42
+    DEV     shift, and go to state 43
+    RSHIFT  shift, and go to state 46
+    LSHIFT  shift, and go to state 47
+    ADD     shift, and go to state 48
+    SUB     shift, and go to state 49
+    REM     shift, and go to state 60
+
+    $default  reduce using rule 30 (exprat)
+
+
+State 84
+
+   17 exprat: exprat . ADD exprat
+   18       | exprat . SUB exprat
+   19       | exprat . MUL exprat
+   20       | exprat . DEV exprat
+   21       | exprat . REM exprat
+   22       | exprat . INC
+   23       | exprat . DEC
+   26       | exprat . RSHIFT exprat
+   27       | exprat . LSHIFT exprat
+   28       | exprat . MORE exprat
+   29       | exprat . LESS exprat
+   30       | exprat . MEQUAL exprat
+   31       | exprat . LEQUAL exprat
+   31       | exprat LEQUAL exprat .
+   32       | exprat . EQUAL exprat
+   33       | exprat . NOTEQUAL exprat
+   34       | exprat . BOR exprat
+   35       | exprat . BAND exprat
+   36       | exprat . OR exprat
+   37       | exprat . AND exprat
+   38       | exprat . DASS exprat
+   39       | exprat . MASS exprat
+   40       | exprat . AASS exprat
+   41       | exprat . SASS exprat
+   42       | exprat . ASS exprat
+
+    INC     shift, and go to state 38
+    DEC     shift, and go to state 39
+    OR      shift, and go to state 40
+    AND     shift, and go to state 41
+    MUL     shift, and go to state 42
+    DEV     shift, and go to state 43
+    RSHIFT  shift, and go to state 46
+    LSHIFT  shift, and go to state 47
+    ADD     shift, and go to state 48
+    SUB     shift, and go to state 49
+    REM     shift, and go to state 60
+
+    $default  reduce using rule 31 (exprat)
+
+
+State 85
+
+   17 exprat: exprat . ADD exprat
+   18       | exprat . SUB exprat
+   19       | exprat . MUL exprat
+   20       | exprat . DEV exprat
+   21       | exprat . REM exprat
+   22       | exprat . INC
+   23       | exprat . DEC
+   26       | exprat . RSHIFT exprat
+   27       | exprat . LSHIFT exprat
+   28       | exprat . MORE exprat
+   29       | exprat . LESS exprat
+   30       | exprat . MEQUAL exprat
+   31       | exprat . LEQUAL exprat
+   32       | exprat . EQUAL exprat
+   32       | exprat EQUAL exprat .
+   33       | exprat . NOTEQUAL exprat
+   34       | exprat . BOR exprat
+   35       | exprat . BAND exprat
+   36       | exprat . OR exprat
+   37       | exprat . AND exprat
+   38       | exprat . DASS exprat
+   39       | exprat . MASS exprat
+   40       | exprat . AASS exprat
+   41       | exprat . SASS exprat
+   42       | exprat . ASS exprat
+
+    INC     shift, and go to state 38
+    DEC     shift, and go to state 39
+    OR      shift, and go to state 40
+    AND     shift, and go to state 41
+    MUL     shift, and go to state 42
+    DEV     shift, and go to state 43
+    RSHIFT  shift, and go to state 46
+    LSHIFT  shift, and go to state 47
+    ADD     shift, and go to state 48
+    SUB     shift, and go to state 49
+    REM     shift, and go to state 60
+
+    $default  reduce using rule 32 (exprat)
+
+
+State 86
+
+   17 exprat: exprat . ADD exprat
+   18       | exprat . SUB exprat
+   19       | exprat . MUL exprat
+   20       | exprat . DEV exprat
+   21       | exprat . REM exprat
+   21       | exprat REM exprat .
+   22       | exprat . INC
+   23       | exprat . DEC
+   26       | exprat . RSHIFT exprat
+   27       | exprat . LSHIFT exprat
+   28       | exprat . MORE exprat
+   29       | exprat . LESS exprat
+   30       | exprat . MEQUAL exprat
+   31       | exprat . LEQUAL exprat
+   32       | exprat . EQUAL exprat
+   33       | exprat . NOTEQUAL exprat
+   34       | exprat . BOR exprat
+   35       | exprat . BAND exprat
+   36       | exprat . OR exprat
+   37       | exprat . AND exprat
+   38       | exprat . DASS exprat
+   39       | exprat . MASS exprat
+   40       | exprat . AASS exprat
+   41       | exprat . SASS exprat
+   42       | exprat . ASS exprat
+
+    INC  shift, and go to state 38
+    DEC  shift, and go to state 39
+
+    $default  reduce using rule 21 (exprat)
+
+
+State 87
+
+   17 exprat: exprat . ADD exprat
+   18       | exprat . SUB exprat
+   19       | exprat . MUL exprat
+   20       | exprat . DEV exprat
+   21       | exprat . REM exprat
+   22       | exprat . INC
+   23       | exprat . DEC
+   26       | exprat . RSHIFT exprat
+   27       | exprat . LSHIFT exprat
+   28       | exprat . MORE exprat
+   29       | exprat . LESS exprat
+   30       | exprat . MEQUAL exprat
+   31       | exprat . LEQUAL exprat
+   32       | exprat . EQUAL exprat
+   33       | exprat . NOTEQUAL exprat
+   33       | exprat NOTEQUAL exprat .
+   34       | exprat . BOR exprat
+   35       | exprat . BAND exprat
+   36       | exprat . OR exprat
+   37       | exprat . AND exprat
+   38       | exprat . DASS exprat
+   39       | exprat . MASS exprat
+   40       | exprat . AASS exprat
+   41       | exprat . SASS exprat
+   42       | exprat . ASS exprat
+
+    INC     shift, and go to state 38
+    DEC     shift, and go to state 39
+    OR      shift, and go to state 40
+    AND     shift, and go to state 41
+    MUL     shift, and go to state 42
+    DEV     shift, and go to state 43
+    RSHIFT  shift, and go to state 46
+    LSHIFT  shift, and go to state 47
+    ADD     shift, and go to state 48
+    SUB     shift, and go to state 49
+    REM     shift, and go to state 60
+
+    $default  reduce using rule 33 (exprat)
+
+
+State 88
+
+   52 body: OBRACE . commands EBRACE
+
+    $default  reduce using rule 1 (commands)
+
+    commands  go to state 94
+
+
+State 89
+
+   53 body: operat . semicolon
+
+    SEMICOLON  shift, and go to state 36
+
+    semicolon  go to state 95
+
+
+State 90
+
+   54 body: condition .
+
+    $default  reduce using rule 54 (body)
+
+
+State 91
+
+   48 condition: IF OPEN exprat END body . other
+
+    ELSE  shift, and go to state 96
+
+    ELSE      [reduce using rule 49 (other)]
+    $default  reduce using rule 49 (other)
+
+    other  go to state 97
+
+
+State 92
+
+   55 body: cycle .
+
+    $default  reduce using rule 55 (body)
+
+
+State 93
+
+   56 cycle: WHILE OPEN exprat END body .
+
+    $default  reduce using rule 56 (cycle)
+
+
+State 94
+
+    2 commands: commands . command
+   52 body: OBRACE commands . EBRACE
+
+    IF      shift, and go to state 3
+    WHILE   shift, and go to state 4
+    OBRACE  shift, and go to state 5
+    EBRACE  shift, and go to state 98
+    ERROR   shift, and go to state 6
+
+    IF        [reduce using rule 7 (operations)]
+    WHILE     [reduce using rule 7 (operations)]
+    OBRACE    [reduce using rule 7 (operations)]
+    EBRACE    [reduce using rule 7 (operations)]
+    ERROR     [reduce using rule 7 (operations)]
+    $default  reduce using rule 7 (operations)
+
+    command     go to state 7
+    operations  go to state 8
+    condition   go to state 9
+    cycle       go to state 10
+
+
+State 95
+
+   11 semicolon: semicolon . SEMICOLON
+   53 body: operat semicolon .
+
+    SEMICOLON  shift, and go to state 65
+
+    $default  reduce using rule 53 (body)
+
+
+State 96
+
+   51 other: ELSE . $@1 body
+
+    $default  reduce using rule 50 ($@1)
+
+    $@1  go to state 99
+
+
+State 97
+
+   48 condition: IF OPEN exprat END body other .
+
+    $default  reduce using rule 48 (condition)
+
+
+State 98
+
+   52 body: OBRACE commands EBRACE .
+
+    $default  reduce using rule 52 (body)
+
+
+State 99
+
+   51 other: ELSE $@1 . body
+
+    IF      shift, and go to state 3
+    WHILE   shift, and go to state 4
+    PRINT   shift, and go to state 14
+    RETURN  shift, and go to state 15
+    VAR     shift, and go to state 16
+    NUMBER  shift, and go to state 17
+    INC     shift, and go to state 18
+    DEC     shift, and go to state 19
+    OPEN    shift, and go to state 20
+    OBRACE  shift, and go to state 88
+    ADD     shift, and go to state 21
+    SUB     shift, and go to state 22
+
+    operat     go to state 89
+    exprat     go to state 24
+    numvar     go to state 25
+    condition  go to state 90
+    body       go to state 100
+    cycle      go to state 92
+
+
+State 100
+
+   51 other: ELSE $@1 body .
+
+    $default  reduce using rule 51 (other)

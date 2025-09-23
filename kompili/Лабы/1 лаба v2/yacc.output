@@ -1,0 +1,1280 @@
+State 1 conflicts: 6 shift/reduce
+State 9 conflicts: 9 shift/reduce
+State 47 conflicts: 2 shift/reduce
+State 61 conflicts: 1 shift/reduce
+State 62 conflicts: 1 shift/reduce
+State 65 conflicts: 9 shift/reduce
+State 73 conflicts: 1 shift/reduce
+State 84 conflicts: 6 shift/reduce
+State 85 conflicts: 1 shift/reduce
+State 91 conflicts: 17 reduce/reduce
+
+
+Grammar
+
+    0 $accept: commands $end
+
+    1 commands: %empty
+    2         | commands command
+
+    3 command: operations
+    4        | condition
+    5        | cycle
+    6        | ERROR
+
+    7 operations: %empty
+    8           | operations operat SEMICOLON operations
+    9           | OBRACE operations EBRACE
+   10           | SEMICOLON
+
+   11 operat: lol
+   12       | assignation
+   13       | RETURN
+   14       | PRINT VAR
+   15       | PRINT NUMBER
+
+   16 exprat: OPEN exprat END
+   17       | exprat SIGN kek
+   18       | exprat OPERATION kek
+   19       | start_kek
+
+   20 start_kek: kek
+   21          | SIGN kek
+
+   22 kek: OPEN SIGN NUMBER END
+   23    | OPEN SIGN VAR END
+   24    | NUMBER
+   25    | VAR unoperat
+   26    | unoperat VAR
+   27    | VAR
+
+   28 unoperat: INC
+   29         | DEC
+
+   30 compare: assignation COMPARE exprat compar
+   31        | exprat COMPARE exprat compar
+
+   32 compar: %empty
+   33       | compar COMPARE exprat
+
+   34 assignation: VAR ASSIGN assignation
+   35            | VAR ASSIGN exprat
+   36            | OPERATION VAR ASSIGN
+
+   37 condition: IF OPEN condit END body other
+
+   38 condit: condit andor lol
+   39       | lol
+
+   40 lol: compare
+   41    | exprat
+
+   42 andor: AND
+   43      | OR
+
+   44 other: %empty
+   45      | ELSE body
+   46      | ELSE condition
+
+   47 body: OBRACE commands EBRACE
+   48     | operat SEMICOLON SEMICOLON
+   49     | operat SEMICOLON
+   50     | condition
+   51     | cycle
+
+   52 cycle: WHILE OPEN condit END body
+   53      | WHILE OPEN condit END SEMICOLON
+
+
+Terminals, with rules where they appear
+
+$end (0) 0
+error (256)
+IF (258) 37
+ELSE (259) 45 46
+WHILE (260) 52 53
+PRINT (261) 14 15
+RETURN (262) 13
+VAR (263) 14 23 25 26 27 34 35 36
+NUMBER (264) 15 22 24
+OPERATION (265) 18 36
+INC (266) 28
+DEC (267) 29
+ASSIGN (268) 34 35 36
+COMPARE (269) 30 31 33
+OR (270) 43
+AND (271) 42
+OPEN (272) 16 22 23 37 52 53
+END (273) 16 22 23 37 52 53
+OBRACE (274) 9 47
+EBRACE (275) 9 47
+SEMICOLON (276) 8 10 48 49 53
+ERROR (277) 6
+SIGN (278) 17 21 22 23
+
+
+Nonterminals, with rules where they appear
+
+$accept (24)
+    on left: 0
+commands (25)
+    on left: 1 2, on right: 0 2 47
+command (26)
+    on left: 3 4 5 6, on right: 2
+operations (27)
+    on left: 7 8 9 10, on right: 3 8 9
+operat (28)
+    on left: 11 12 13 14 15, on right: 8 48 49
+exprat (29)
+    on left: 16 17 18 19, on right: 16 17 18 30 31 33 35 41
+start_kek (30)
+    on left: 20 21, on right: 19
+kek (31)
+    on left: 22 23 24 25 26 27, on right: 17 18 20 21
+unoperat (32)
+    on left: 28 29, on right: 25 26
+compare (33)
+    on left: 30 31, on right: 40
+compar (34)
+    on left: 32 33, on right: 30 31 33
+assignation (35)
+    on left: 34 35 36, on right: 12 30 34
+condition (36)
+    on left: 37, on right: 4 46 50
+condit (37)
+    on left: 38 39, on right: 37 38 52 53
+lol (38)
+    on left: 40 41, on right: 11 38 39
+andor (39)
+    on left: 42 43, on right: 38
+other (40)
+    on left: 44 45 46, on right: 37
+body (41)
+    on left: 47 48 49 50 51, on right: 37 45 52
+cycle (42)
+    on left: 52 53, on right: 5 51
+
+
+State 0
+
+    0 $accept: . commands $end
+
+    $default  reduce using rule 1 (commands)
+
+    commands  go to state 1
+
+
+State 1
+
+    0 $accept: commands . $end
+    2 commands: commands . command
+
+    $end       shift, and go to state 2
+    IF         shift, and go to state 3
+    WHILE      shift, and go to state 4
+    OBRACE     shift, and go to state 5
+    SEMICOLON  shift, and go to state 6
+    ERROR      shift, and go to state 7
+
+    $end       [reduce using rule 7 (operations)]
+    IF         [reduce using rule 7 (operations)]
+    WHILE      [reduce using rule 7 (operations)]
+    OBRACE     [reduce using rule 7 (operations)]
+    SEMICOLON  [reduce using rule 7 (operations)]
+    ERROR      [reduce using rule 7 (operations)]
+    $default   reduce using rule 7 (operations)
+
+    command     go to state 8
+    operations  go to state 9
+    condition   go to state 10
+    cycle       go to state 11
+
+
+State 2
+
+    0 $accept: commands $end .
+
+    $default  accept
+
+
+State 3
+
+   37 condition: IF . OPEN condit END body other
+
+    OPEN  shift, and go to state 12
+
+
+State 4
+
+   52 cycle: WHILE . OPEN condit END body
+   53      | WHILE . OPEN condit END SEMICOLON
+
+    OPEN  shift, and go to state 13
+
+
+State 5
+
+    9 operations: OBRACE . operations EBRACE
+
+    OBRACE     shift, and go to state 5
+    SEMICOLON  shift, and go to state 6
+
+    $default  reduce using rule 7 (operations)
+
+    operations  go to state 14
+
+
+State 6
+
+   10 operations: SEMICOLON .
+
+    $default  reduce using rule 10 (operations)
+
+
+State 7
+
+    6 command: ERROR .
+
+    $default  reduce using rule 6 (command)
+
+
+State 8
+
+    2 commands: commands command .
+
+    $default  reduce using rule 2 (commands)
+
+
+State 9
+
+    3 command: operations .
+    8 operations: operations . operat SEMICOLON operations
+
+    PRINT      shift, and go to state 15
+    RETURN     shift, and go to state 16
+    VAR        shift, and go to state 17
+    NUMBER     shift, and go to state 18
+    OPERATION  shift, and go to state 19
+    INC        shift, and go to state 20
+    DEC        shift, and go to state 21
+    OPEN       shift, and go to state 22
+    SIGN       shift, and go to state 23
+
+    PRINT      [reduce using rule 3 (command)]
+    RETURN     [reduce using rule 3 (command)]
+    VAR        [reduce using rule 3 (command)]
+    NUMBER     [reduce using rule 3 (command)]
+    OPERATION  [reduce using rule 3 (command)]
+    INC        [reduce using rule 3 (command)]
+    DEC        [reduce using rule 3 (command)]
+    OPEN       [reduce using rule 3 (command)]
+    SIGN       [reduce using rule 3 (command)]
+    $default   reduce using rule 3 (command)
+
+    operat       go to state 24
+    exprat       go to state 25
+    start_kek    go to state 26
+    kek          go to state 27
+    unoperat     go to state 28
+    compare      go to state 29
+    assignation  go to state 30
+    lol          go to state 31
+
+
+State 10
+
+    4 command: condition .
+
+    $default  reduce using rule 4 (command)
+
+
+State 11
+
+    5 command: cycle .
+
+    $default  reduce using rule 5 (command)
+
+
+State 12
+
+   37 condition: IF OPEN . condit END body other
+
+    VAR        shift, and go to state 17
+    NUMBER     shift, and go to state 18
+    OPERATION  shift, and go to state 19
+    INC        shift, and go to state 20
+    DEC        shift, and go to state 21
+    OPEN       shift, and go to state 22
+    SIGN       shift, and go to state 23
+
+    exprat       go to state 25
+    start_kek    go to state 26
+    kek          go to state 27
+    unoperat     go to state 28
+    compare      go to state 29
+    assignation  go to state 32
+    condit       go to state 33
+    lol          go to state 34
+
+
+State 13
+
+   52 cycle: WHILE OPEN . condit END body
+   53      | WHILE OPEN . condit END SEMICOLON
+
+    VAR        shift, and go to state 17
+    NUMBER     shift, and go to state 18
+    OPERATION  shift, and go to state 19
+    INC        shift, and go to state 20
+    DEC        shift, and go to state 21
+    OPEN       shift, and go to state 22
+    SIGN       shift, and go to state 23
+
+    exprat       go to state 25
+    start_kek    go to state 26
+    kek          go to state 27
+    unoperat     go to state 28
+    compare      go to state 29
+    assignation  go to state 32
+    condit       go to state 35
+    lol          go to state 34
+
+
+State 14
+
+    8 operations: operations . operat SEMICOLON operations
+    9           | OBRACE operations . EBRACE
+
+    PRINT      shift, and go to state 15
+    RETURN     shift, and go to state 16
+    VAR        shift, and go to state 17
+    NUMBER     shift, and go to state 18
+    OPERATION  shift, and go to state 19
+    INC        shift, and go to state 20
+    DEC        shift, and go to state 21
+    OPEN       shift, and go to state 22
+    EBRACE     shift, and go to state 36
+    SIGN       shift, and go to state 23
+
+    operat       go to state 24
+    exprat       go to state 25
+    start_kek    go to state 26
+    kek          go to state 27
+    unoperat     go to state 28
+    compare      go to state 29
+    assignation  go to state 30
+    lol          go to state 31
+
+
+State 15
+
+   14 operat: PRINT . VAR
+   15       | PRINT . NUMBER
+
+    VAR     shift, and go to state 37
+    NUMBER  shift, and go to state 38
+
+
+State 16
+
+   13 operat: RETURN .
+
+    $default  reduce using rule 13 (operat)
+
+
+State 17
+
+   25 kek: VAR . unoperat
+   27    | VAR .
+   34 assignation: VAR . ASSIGN assignation
+   35            | VAR . ASSIGN exprat
+
+    INC     shift, and go to state 20
+    DEC     shift, and go to state 21
+    ASSIGN  shift, and go to state 39
+
+    $default  reduce using rule 27 (kek)
+
+    unoperat  go to state 40
+
+
+State 18
+
+   24 kek: NUMBER .
+
+    $default  reduce using rule 24 (kek)
+
+
+State 19
+
+   36 assignation: OPERATION . VAR ASSIGN
+
+    VAR  shift, and go to state 41
+
+
+State 20
+
+   28 unoperat: INC .
+
+    $default  reduce using rule 28 (unoperat)
+
+
+State 21
+
+   29 unoperat: DEC .
+
+    $default  reduce using rule 29 (unoperat)
+
+
+State 22
+
+   16 exprat: OPEN . exprat END
+   22 kek: OPEN . SIGN NUMBER END
+   23    | OPEN . SIGN VAR END
+
+    VAR     shift, and go to state 42
+    NUMBER  shift, and go to state 18
+    INC     shift, and go to state 20
+    DEC     shift, and go to state 21
+    OPEN    shift, and go to state 22
+    SIGN    shift, and go to state 43
+
+    exprat     go to state 44
+    start_kek  go to state 26
+    kek        go to state 27
+    unoperat   go to state 28
+
+
+State 23
+
+   21 start_kek: SIGN . kek
+
+    VAR     shift, and go to state 42
+    NUMBER  shift, and go to state 18
+    INC     shift, and go to state 20
+    DEC     shift, and go to state 21
+    OPEN    shift, and go to state 45
+
+    kek       go to state 46
+    unoperat  go to state 28
+
+
+State 24
+
+    8 operations: operations operat . SEMICOLON operations
+
+    SEMICOLON  shift, and go to state 47
+
+
+State 25
+
+   17 exprat: exprat . SIGN kek
+   18       | exprat . OPERATION kek
+   31 compare: exprat . COMPARE exprat compar
+   41 lol: exprat .
+
+    OPERATION  shift, and go to state 48
+    COMPARE    shift, and go to state 49
+    SIGN       shift, and go to state 50
+
+    $default  reduce using rule 41 (lol)
+
+
+State 26
+
+   19 exprat: start_kek .
+
+    $default  reduce using rule 19 (exprat)
+
+
+State 27
+
+   20 start_kek: kek .
+
+    $default  reduce using rule 20 (start_kek)
+
+
+State 28
+
+   26 kek: unoperat . VAR
+
+    VAR  shift, and go to state 51
+
+
+State 29
+
+   40 lol: compare .
+
+    $default  reduce using rule 40 (lol)
+
+
+State 30
+
+   12 operat: assignation .
+   30 compare: assignation . COMPARE exprat compar
+
+    COMPARE  shift, and go to state 52
+
+    $default  reduce using rule 12 (operat)
+
+
+State 31
+
+   11 operat: lol .
+
+    $default  reduce using rule 11 (operat)
+
+
+State 32
+
+   30 compare: assignation . COMPARE exprat compar
+
+    COMPARE  shift, and go to state 52
+
+
+State 33
+
+   37 condition: IF OPEN condit . END body other
+   38 condit: condit . andor lol
+
+    OR   shift, and go to state 53
+    AND  shift, and go to state 54
+    END  shift, and go to state 55
+
+    andor  go to state 56
+
+
+State 34
+
+   39 condit: lol .
+
+    $default  reduce using rule 39 (condit)
+
+
+State 35
+
+   38 condit: condit . andor lol
+   52 cycle: WHILE OPEN condit . END body
+   53      | WHILE OPEN condit . END SEMICOLON
+
+    OR   shift, and go to state 53
+    AND  shift, and go to state 54
+    END  shift, and go to state 57
+
+    andor  go to state 56
+
+
+State 36
+
+    9 operations: OBRACE operations EBRACE .
+
+    $default  reduce using rule 9 (operations)
+
+
+State 37
+
+   14 operat: PRINT VAR .
+
+    $default  reduce using rule 14 (operat)
+
+
+State 38
+
+   15 operat: PRINT NUMBER .
+
+    $default  reduce using rule 15 (operat)
+
+
+State 39
+
+   34 assignation: VAR ASSIGN . assignation
+   35            | VAR ASSIGN . exprat
+
+    VAR        shift, and go to state 17
+    NUMBER     shift, and go to state 18
+    OPERATION  shift, and go to state 19
+    INC        shift, and go to state 20
+    DEC        shift, and go to state 21
+    OPEN       shift, and go to state 22
+    SIGN       shift, and go to state 23
+
+    exprat       go to state 58
+    start_kek    go to state 26
+    kek          go to state 27
+    unoperat     go to state 28
+    assignation  go to state 59
+
+
+State 40
+
+   25 kek: VAR unoperat .
+
+    $default  reduce using rule 25 (kek)
+
+
+State 41
+
+   36 assignation: OPERATION VAR . ASSIGN
+
+    ASSIGN  shift, and go to state 60
+
+
+State 42
+
+   25 kek: VAR . unoperat
+   27    | VAR .
+
+    INC  shift, and go to state 20
+    DEC  shift, and go to state 21
+
+    $default  reduce using rule 27 (kek)
+
+    unoperat  go to state 40
+
+
+State 43
+
+   21 start_kek: SIGN . kek
+   22 kek: OPEN SIGN . NUMBER END
+   23    | OPEN SIGN . VAR END
+
+    VAR     shift, and go to state 61
+    NUMBER  shift, and go to state 62
+    INC     shift, and go to state 20
+    DEC     shift, and go to state 21
+    OPEN    shift, and go to state 45
+
+    kek       go to state 46
+    unoperat  go to state 28
+
+
+State 44
+
+   16 exprat: OPEN exprat . END
+   17       | exprat . SIGN kek
+   18       | exprat . OPERATION kek
+
+    OPERATION  shift, and go to state 48
+    END        shift, and go to state 63
+    SIGN       shift, and go to state 50
+
+
+State 45
+
+   22 kek: OPEN . SIGN NUMBER END
+   23    | OPEN . SIGN VAR END
+
+    SIGN  shift, and go to state 64
+
+
+State 46
+
+   21 start_kek: SIGN kek .
+
+    $default  reduce using rule 21 (start_kek)
+
+
+State 47
+
+    8 operations: operations operat SEMICOLON . operations
+
+    OBRACE     shift, and go to state 5
+    SEMICOLON  shift, and go to state 6
+
+    OBRACE     [reduce using rule 7 (operations)]
+    SEMICOLON  [reduce using rule 7 (operations)]
+    $default   reduce using rule 7 (operations)
+
+    operations  go to state 65
+
+
+State 48
+
+   18 exprat: exprat OPERATION . kek
+
+    VAR     shift, and go to state 42
+    NUMBER  shift, and go to state 18
+    INC     shift, and go to state 20
+    DEC     shift, and go to state 21
+    OPEN    shift, and go to state 45
+
+    kek       go to state 66
+    unoperat  go to state 28
+
+
+State 49
+
+   31 compare: exprat COMPARE . exprat compar
+
+    VAR     shift, and go to state 42
+    NUMBER  shift, and go to state 18
+    INC     shift, and go to state 20
+    DEC     shift, and go to state 21
+    OPEN    shift, and go to state 22
+    SIGN    shift, and go to state 23
+
+    exprat     go to state 67
+    start_kek  go to state 26
+    kek        go to state 27
+    unoperat   go to state 28
+
+
+State 50
+
+   17 exprat: exprat SIGN . kek
+
+    VAR     shift, and go to state 42
+    NUMBER  shift, and go to state 18
+    INC     shift, and go to state 20
+    DEC     shift, and go to state 21
+    OPEN    shift, and go to state 45
+
+    kek       go to state 68
+    unoperat  go to state 28
+
+
+State 51
+
+   26 kek: unoperat VAR .
+
+    $default  reduce using rule 26 (kek)
+
+
+State 52
+
+   30 compare: assignation COMPARE . exprat compar
+
+    VAR     shift, and go to state 42
+    NUMBER  shift, and go to state 18
+    INC     shift, and go to state 20
+    DEC     shift, and go to state 21
+    OPEN    shift, and go to state 22
+    SIGN    shift, and go to state 23
+
+    exprat     go to state 69
+    start_kek  go to state 26
+    kek        go to state 27
+    unoperat   go to state 28
+
+
+State 53
+
+   43 andor: OR .
+
+    $default  reduce using rule 43 (andor)
+
+
+State 54
+
+   42 andor: AND .
+
+    $default  reduce using rule 42 (andor)
+
+
+State 55
+
+   37 condition: IF OPEN condit END . body other
+
+    IF         shift, and go to state 3
+    WHILE      shift, and go to state 4
+    PRINT      shift, and go to state 15
+    RETURN     shift, and go to state 16
+    VAR        shift, and go to state 17
+    NUMBER     shift, and go to state 18
+    OPERATION  shift, and go to state 19
+    INC        shift, and go to state 20
+    DEC        shift, and go to state 21
+    OPEN       shift, and go to state 22
+    OBRACE     shift, and go to state 70
+    SIGN       shift, and go to state 23
+
+    operat       go to state 71
+    exprat       go to state 25
+    start_kek    go to state 26
+    kek          go to state 27
+    unoperat     go to state 28
+    compare      go to state 29
+    assignation  go to state 30
+    condition    go to state 72
+    lol          go to state 31
+    body         go to state 73
+    cycle        go to state 74
+
+
+State 56
+
+   38 condit: condit andor . lol
+
+    VAR        shift, and go to state 17
+    NUMBER     shift, and go to state 18
+    OPERATION  shift, and go to state 19
+    INC        shift, and go to state 20
+    DEC        shift, and go to state 21
+    OPEN       shift, and go to state 22
+    SIGN       shift, and go to state 23
+
+    exprat       go to state 25
+    start_kek    go to state 26
+    kek          go to state 27
+    unoperat     go to state 28
+    compare      go to state 29
+    assignation  go to state 32
+    lol          go to state 75
+
+
+State 57
+
+   52 cycle: WHILE OPEN condit END . body
+   53      | WHILE OPEN condit END . SEMICOLON
+
+    IF         shift, and go to state 3
+    WHILE      shift, and go to state 4
+    PRINT      shift, and go to state 15
+    RETURN     shift, and go to state 16
+    VAR        shift, and go to state 17
+    NUMBER     shift, and go to state 18
+    OPERATION  shift, and go to state 19
+    INC        shift, and go to state 20
+    DEC        shift, and go to state 21
+    OPEN       shift, and go to state 22
+    OBRACE     shift, and go to state 70
+    SEMICOLON  shift, and go to state 76
+    SIGN       shift, and go to state 23
+
+    operat       go to state 71
+    exprat       go to state 25
+    start_kek    go to state 26
+    kek          go to state 27
+    unoperat     go to state 28
+    compare      go to state 29
+    assignation  go to state 30
+    condition    go to state 72
+    lol          go to state 31
+    body         go to state 77
+    cycle        go to state 74
+
+
+State 58
+
+   17 exprat: exprat . SIGN kek
+   18       | exprat . OPERATION kek
+   35 assignation: VAR ASSIGN exprat .
+
+    OPERATION  shift, and go to state 48
+    SIGN       shift, and go to state 50
+
+    $default  reduce using rule 35 (assignation)
+
+
+State 59
+
+   34 assignation: VAR ASSIGN assignation .
+
+    $default  reduce using rule 34 (assignation)
+
+
+State 60
+
+   36 assignation: OPERATION VAR ASSIGN .
+
+    $default  reduce using rule 36 (assignation)
+
+
+State 61
+
+   23 kek: OPEN SIGN VAR . END
+   25    | VAR . unoperat
+   27    | VAR .
+
+    INC  shift, and go to state 20
+    DEC  shift, and go to state 21
+    END  shift, and go to state 78
+
+    END       [reduce using rule 27 (kek)]
+    $default  reduce using rule 27 (kek)
+
+    unoperat  go to state 40
+
+
+State 62
+
+   22 kek: OPEN SIGN NUMBER . END
+   24    | NUMBER .
+
+    END  shift, and go to state 79
+
+    END       [reduce using rule 24 (kek)]
+    $default  reduce using rule 24 (kek)
+
+
+State 63
+
+   16 exprat: OPEN exprat END .
+
+    $default  reduce using rule 16 (exprat)
+
+
+State 64
+
+   22 kek: OPEN SIGN . NUMBER END
+   23    | OPEN SIGN . VAR END
+
+    VAR     shift, and go to state 80
+    NUMBER  shift, and go to state 81
+
+
+State 65
+
+    8 operations: operations . operat SEMICOLON operations
+    8           | operations operat SEMICOLON operations .
+
+    PRINT      shift, and go to state 15
+    RETURN     shift, and go to state 16
+    VAR        shift, and go to state 17
+    NUMBER     shift, and go to state 18
+    OPERATION  shift, and go to state 19
+    INC        shift, and go to state 20
+    DEC        shift, and go to state 21
+    OPEN       shift, and go to state 22
+    SIGN       shift, and go to state 23
+
+    PRINT      [reduce using rule 8 (operations)]
+    RETURN     [reduce using rule 8 (operations)]
+    VAR        [reduce using rule 8 (operations)]
+    NUMBER     [reduce using rule 8 (operations)]
+    OPERATION  [reduce using rule 8 (operations)]
+    INC        [reduce using rule 8 (operations)]
+    DEC        [reduce using rule 8 (operations)]
+    OPEN       [reduce using rule 8 (operations)]
+    SIGN       [reduce using rule 8 (operations)]
+    $default   reduce using rule 8 (operations)
+
+    operat       go to state 24
+    exprat       go to state 25
+    start_kek    go to state 26
+    kek          go to state 27
+    unoperat     go to state 28
+    compare      go to state 29
+    assignation  go to state 30
+    lol          go to state 31
+
+
+State 66
+
+   18 exprat: exprat OPERATION kek .
+
+    $default  reduce using rule 18 (exprat)
+
+
+State 67
+
+   17 exprat: exprat . SIGN kek
+   18       | exprat . OPERATION kek
+   31 compare: exprat COMPARE exprat . compar
+
+    OPERATION  shift, and go to state 48
+    SIGN       shift, and go to state 50
+
+    $default  reduce using rule 32 (compar)
+
+    compar  go to state 82
+
+
+State 68
+
+   17 exprat: exprat SIGN kek .
+
+    $default  reduce using rule 17 (exprat)
+
+
+State 69
+
+   17 exprat: exprat . SIGN kek
+   18       | exprat . OPERATION kek
+   30 compare: assignation COMPARE exprat . compar
+
+    OPERATION  shift, and go to state 48
+    SIGN       shift, and go to state 50
+
+    $default  reduce using rule 32 (compar)
+
+    compar  go to state 83
+
+
+State 70
+
+   47 body: OBRACE . commands EBRACE
+
+    $default  reduce using rule 1 (commands)
+
+    commands  go to state 84
+
+
+State 71
+
+   48 body: operat . SEMICOLON SEMICOLON
+   49     | operat . SEMICOLON
+
+    SEMICOLON  shift, and go to state 85
+
+
+State 72
+
+   50 body: condition .
+
+    $default  reduce using rule 50 (body)
+
+
+State 73
+
+   37 condition: IF OPEN condit END body . other
+
+    ELSE  shift, and go to state 86
+
+    ELSE      [reduce using rule 44 (other)]
+    $default  reduce using rule 44 (other)
+
+    other  go to state 87
+
+
+State 74
+
+   51 body: cycle .
+
+    $default  reduce using rule 51 (body)
+
+
+State 75
+
+   38 condit: condit andor lol .
+
+    $default  reduce using rule 38 (condit)
+
+
+State 76
+
+   53 cycle: WHILE OPEN condit END SEMICOLON .
+
+    $default  reduce using rule 53 (cycle)
+
+
+State 77
+
+   52 cycle: WHILE OPEN condit END body .
+
+    $default  reduce using rule 52 (cycle)
+
+
+State 78
+
+   23 kek: OPEN SIGN VAR END .
+
+    $default  reduce using rule 23 (kek)
+
+
+State 79
+
+   22 kek: OPEN SIGN NUMBER END .
+
+    $default  reduce using rule 22 (kek)
+
+
+State 80
+
+   23 kek: OPEN SIGN VAR . END
+
+    END  shift, and go to state 78
+
+
+State 81
+
+   22 kek: OPEN SIGN NUMBER . END
+
+    END  shift, and go to state 79
+
+
+State 82
+
+   31 compare: exprat COMPARE exprat compar .
+   33 compar: compar . COMPARE exprat
+
+    COMPARE  shift, and go to state 88
+
+    $default  reduce using rule 31 (compare)
+
+
+State 83
+
+   30 compare: assignation COMPARE exprat compar .
+   33 compar: compar . COMPARE exprat
+
+    COMPARE  shift, and go to state 88
+
+    $default  reduce using rule 30 (compare)
+
+
+State 84
+
+    2 commands: commands . command
+   47 body: OBRACE commands . EBRACE
+
+    IF         shift, and go to state 3
+    WHILE      shift, and go to state 4
+    OBRACE     shift, and go to state 5
+    EBRACE     shift, and go to state 89
+    SEMICOLON  shift, and go to state 6
+    ERROR      shift, and go to state 7
+
+    IF         [reduce using rule 7 (operations)]
+    WHILE      [reduce using rule 7 (operations)]
+    OBRACE     [reduce using rule 7 (operations)]
+    EBRACE     [reduce using rule 7 (operations)]
+    SEMICOLON  [reduce using rule 7 (operations)]
+    ERROR      [reduce using rule 7 (operations)]
+    $default   reduce using rule 7 (operations)
+
+    command     go to state 8
+    operations  go to state 9
+    condition   go to state 10
+    cycle       go to state 11
+
+
+State 85
+
+   48 body: operat SEMICOLON . SEMICOLON
+   49     | operat SEMICOLON .
+
+    SEMICOLON  shift, and go to state 90
+
+    SEMICOLON  [reduce using rule 49 (body)]
+    $default   reduce using rule 49 (body)
+
+
+State 86
+
+   45 other: ELSE . body
+   46      | ELSE . condition
+
+    IF         shift, and go to state 3
+    WHILE      shift, and go to state 4
+    PRINT      shift, and go to state 15
+    RETURN     shift, and go to state 16
+    VAR        shift, and go to state 17
+    NUMBER     shift, and go to state 18
+    OPERATION  shift, and go to state 19
+    INC        shift, and go to state 20
+    DEC        shift, and go to state 21
+    OPEN       shift, and go to state 22
+    OBRACE     shift, and go to state 70
+    SIGN       shift, and go to state 23
+
+    operat       go to state 71
+    exprat       go to state 25
+    start_kek    go to state 26
+    kek          go to state 27
+    unoperat     go to state 28
+    compare      go to state 29
+    assignation  go to state 30
+    condition    go to state 91
+    lol          go to state 31
+    body         go to state 92
+    cycle        go to state 74
+
+
+State 87
+
+   37 condition: IF OPEN condit END body other .
+
+    $default  reduce using rule 37 (condition)
+
+
+State 88
+
+   33 compar: compar COMPARE . exprat
+
+    VAR     shift, and go to state 42
+    NUMBER  shift, and go to state 18
+    INC     shift, and go to state 20
+    DEC     shift, and go to state 21
+    OPEN    shift, and go to state 22
+    SIGN    shift, and go to state 23
+
+    exprat     go to state 93
+    start_kek  go to state 26
+    kek        go to state 27
+    unoperat   go to state 28
+
+
+State 89
+
+   47 body: OBRACE commands EBRACE .
+
+    $default  reduce using rule 47 (body)
+
+
+State 90
+
+   48 body: operat SEMICOLON SEMICOLON .
+
+    $default  reduce using rule 48 (body)
+
+
+State 91
+
+   46 other: ELSE condition .
+   50 body: condition .
+
+    $end       reduce using rule 46 (other)
+    $end       [reduce using rule 50 (body)]
+    IF         reduce using rule 46 (other)
+    IF         [reduce using rule 50 (body)]
+    ELSE       reduce using rule 46 (other)
+    ELSE       [reduce using rule 50 (body)]
+    WHILE      reduce using rule 46 (other)
+    WHILE      [reduce using rule 50 (body)]
+    PRINT      reduce using rule 46 (other)
+    PRINT      [reduce using rule 50 (body)]
+    RETURN     reduce using rule 46 (other)
+    RETURN     [reduce using rule 50 (body)]
+    VAR        reduce using rule 46 (other)
+    VAR        [reduce using rule 50 (body)]
+    NUMBER     reduce using rule 46 (other)
+    NUMBER     [reduce using rule 50 (body)]
+    OPERATION  reduce using rule 46 (other)
+    OPERATION  [reduce using rule 50 (body)]
+    INC        reduce using rule 46 (other)
+    INC        [reduce using rule 50 (body)]
+    DEC        reduce using rule 46 (other)
+    DEC        [reduce using rule 50 (body)]
+    OPEN       reduce using rule 46 (other)
+    OPEN       [reduce using rule 50 (body)]
+    OBRACE     reduce using rule 46 (other)
+    OBRACE     [reduce using rule 50 (body)]
+    EBRACE     reduce using rule 46 (other)
+    EBRACE     [reduce using rule 50 (body)]
+    SEMICOLON  reduce using rule 46 (other)
+    SEMICOLON  [reduce using rule 50 (body)]
+    ERROR      reduce using rule 46 (other)
+    ERROR      [reduce using rule 50 (body)]
+    SIGN       reduce using rule 46 (other)
+    SIGN       [reduce using rule 50 (body)]
+    $default   reduce using rule 46 (other)
+
+
+State 92
+
+   45 other: ELSE body .
+
+    $default  reduce using rule 45 (other)
+
+
+State 93
+
+   17 exprat: exprat . SIGN kek
+   18       | exprat . OPERATION kek
+   33 compar: compar COMPARE exprat .
+
+    OPERATION  shift, and go to state 48
+    SIGN       shift, and go to state 50
+
+    $default  reduce using rule 33 (compar)

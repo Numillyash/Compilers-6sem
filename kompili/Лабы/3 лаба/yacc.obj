@@ -1,0 +1,46 @@
+PUSH 3
+POP a
+PUSH 1
+MUL -1
+POP b
+PUSH a
+PUSH 3
+ADD
+POP a
+PUSH a
+POP c
+PUSH c
+DEC
+POP c
+PUSH c
+PUSH b
+INC
+POP b
+PUSH b
+JLE .a
+PRNT c
+PRNT b
+JMP .b
+.a
+PUSH a
+PUSH 6
+JNE .b
+PRNT b
+JMP .c
+.b
+PUSH a
+PUSH 5
+PUSH a
+PUSH 5
+JNE .d
+PRNT a
+JMP .e
+.c
+PUSH a
+PUSH 1
+ADD
+POP a
+.d
+.e
+
+PRNT a

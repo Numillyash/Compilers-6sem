@@ -1,0 +1,9 @@
+a=2;
+3=b;
+c=b+2;
+if(c>b){
+  print c;
+}else{
+  print b;
+}
+return;

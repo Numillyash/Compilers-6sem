@@ -1,0 +1,13 @@
+a=2;
+b=3;
+c=b+2;
+if(c<4)
+{
+	a++;
+}
+else
+{ 
+	print b;
+}
+print a;
+return;

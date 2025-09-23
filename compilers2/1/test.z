@@ -1,0 +1,18 @@
+a = a/l + k;
+d += h;
+f = 4 + (4*10);
+if (z)
+{
+    a=e-10;
+    k = 4;
+    h = h- 4;
+    print (k);
+}
+else 
+    a=10;
+while (v <i)
+{
+    i++;
+    b = b+ p++;
+    
+}

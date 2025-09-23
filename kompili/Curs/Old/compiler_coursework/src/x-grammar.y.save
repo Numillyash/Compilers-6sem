@@ -1,0 +1,349 @@
+/**
+ * @file x-grammar.y
+ * @brief Описание правил для синтаксического разбора
+ * @author Маркин Алексей (alexanius.ru)
+ */
+
+%locations
+
+%{
+  /*
+   * Это первая секция файла для bison. В неё можно поместить код на C,
+   * необходимый для работы анализатора. Обычно здесь размещаются подключения
+   * заголовочных файлов и сигнатуры функций
+   */
+
+  #include <stdio.h>
+  #include <assert.h>
+
+  #include "x-lexer.h"
+
+  /* Это сигнатуры необходимых bison'у функций */
+  int yylex (void);
+  void yyerror (char const * s);
+
+  /* Здесь сигнатуры наших функций */
+  static void printTerminal(const char * tokName);
+  static void printNonTerminal(const char * tokName);
+%}
+
+/*
+ * Второй секцией идут объявления. Здесь располагаются объявления токенов и
+ * типов данных, с которыми работает парсер
+ */
+
+ /*
+  * Ключевое слово %token служит для объявления терминала грамматики
+  */
+%token TOK_IF TOK_ELIF TOK_ELSE TOK_WHILE TOK_BREAK TOK_CONTINUE TOK_RET TOK_DELETE
+%token TOK_TYPE_INT TOK_TYPE_CHAR TOK_TYPE_BOOL TOK_TYPE_VOID
+%token TOK_IDENT TOK_CHAR TOK_INT TOK_TRUE TOK_FALSE
+%token TOK_LOGIC_AND TOK_LOGIC_OR TOK_IS_EQ TOK_IS_NOT_EQ
+%token TOK_IS_GEQ TOK_IS_LEQ
+%token TOK_ERROR
+
+/*
+ * Помимо директивы %token для объявления терминалов можно использовать
+ * следующие директивы: %left, %right, %nonassoc, %precedence. Первые два,
+ * очевидно, задают левую и правую ассоциативность соответственно. Например
+ * при задании %left TOK, выражение x TOK y TOK z будет рассматриваться как
+ * (x TOK y) TOK z
+ *
+ * %noassoc лишает токен ассоциативности. Т.е. выражение x TOK y TOK z вызовет
+ * ошибку
+ *
+ * %precedence служит для задания приоритета терминальным символам
+ */
+%left '-' '+'
+%left '*' '/'
+%left TOK_LOGIC_AND TOK_LOGIC_OR TOK_IS_GEQ TOK_IS_LEQ '<' '>'
+%left TOK_IS_EQ TOK_IS_NOT_EQ
+%precedence TOK_UMIN    /* Унарный минус для отрицательных чисел */
+%precedence TOK_NOT     /* Отрицание для логических значений */
+
+/*
+ * Директива %start задаёт стартовый символ грамматики
+ */
+%start program
+
+%%
+
+/*
+ * Секция грамматических правил. В ней содержится описание грамматики
+ * в БНФ (Бэкус-Нуровская Форма).
+ *
+ * Правила описываются следующим синтаксисом:
+ *
+ * результат: правило_1 {действия}
+ *            | правило_2 {действия}
+ *            ...
+ *            ;
+ */
+
+/* Аксиома грамматики */
+program:
+  input { printNonTerminal("input"); }
+;
+
+/* Здесь идут входные выражения. Выражением может быть только определение функции */
+input:
+  func_def          { printNonTerminal("func_def"); }
+| func_def input    { printNonTerminal("func_def input"); }
+;
+
+/* Здесь описание и определение функции */
+func_def:
+  func_sign '{' func_body '}'   { printNonTerminal("func_sign '{' func_body '}'"); }
+| func_sign ';'                 { printNonTerminal("func_sign ';'"); }
+;
+
+/* Сигнатура функции */
+func_sign:
+  type_token ident_token sign_arg_cons                  {
+      printNonTerminal("type_token ident_token sign_arg_cons");
+  }
+| type_token arr_decl_token ident_token sign_arg_cons   {
+      printNonTerminal("type_token arr_decl_token ident_token sign_arg_cons");
+  }
+;
+
+/* Список аргументов */
+sign_arg_cons:
+  '(' ')'               { printNonTerminal("'(' ')'"); }
+| '(' sign_arg_list ')' { printNonTerminal("'(' sign_arg_list ')'"); }
+;
+
+/* Непосредственно перечисление аргументов */
+sign_arg_list:
+  type_token obj_modifier ident_token                                    {
+      printNonTerminal("type_token obj_modifier ident_token");
+  }
+| type_token arr_decl_token ident_token                     {
+      printNonTerminal("type_token arr_decl_token ident_token");
+  }
+| type_token obj_modifier ident_token ',' sign_arg_list                  {
+      printNonTerminal("type_token obj_modifier ident_token ',' sign_arg_list");
+  }
+| type_token arr_decl_token ident_token ',' sign_arg_list   {
+      printNonTerminal("type_token arr_decl_token ident_token ',' sign_arg_list");
+  }
+;
+
+/* Здесь у нас тело функции */
+func_body:
+  func_body statement   { printNonTerminal("func_body statement"); }
+| %empty                { /* А тут ничего не будем писать */ }
+;
+
+/* Разбираем выражения, допустимые в теле функции */
+statement:
+  single_statement ';'  { printNonTerminal("single_statement ';'"); }
+| if_statement          { printNonTerminal("if_statement"); }
+| while_statement         { printNonTerminal("for_statement"); }
+;
+
+/* Выражаение, заканчивающееся на ; */
+single_statement:
+  decl_statement    { printNonTerminal("decl_statement"); }
+| delete_statement  { printNonTerminal("delete_statement"); }
+| call_expr         { printNonTerminal("call_expr"); }
+| assign_expr       { printNonTerminal("assign_expr"); }
+| print_expr	    { printNonTerminal("print_expr"); }
+| return_expr       { printNonTerminal("return_expr"); }
+| TOK_BREAK         { printTerminal("TOK_BREAK"); }
+| TOK_CONTINUE      { printTerminal("TOK_CONTINUE"); }
+;
+
+/* Здесь у нас объявление переменных */
+decl_statement:
+  type_token ident_token decl_list                          {
+      printNonTerminal("type_token ident_token decl_list");
+  }
+| type_token arr_index_token ident_token decl_list          {
+      printNonTerminal("type_token arr_index_token ident_token decl_list");
+  }
+| type_token ident_token '=' expr decl_list                 {
+      printNonTerminal("type_token ident_token '=' expr decl_list");
+  }
+| type_token arr_decl_token ident_token '=' expr decl_list  {
+      printNonTerminal("type_token arr_decl_token ident_token '=' expr decl_list");
+  }
+;
+
+/* Список объявления переменных через запятую */
+decl_list:
+  ',' ident_token decl_list { printNonTerminal("',' ident_token decl_list");}
+| ',' ident_token '=' expr decl_list { printNonTerminal("',' ident_token '=' expr decl_list"); }
+| %empty
+;
+
+/* Различные условные конструкции */
+if_statement:
+  if_statement_head                             { printNonTerminal("if_statement_head"); }
+| if_statement_head TOK_ELSE '{' func_body '}'  { printNonTerminal("if_statement_head TOK_ELSE '{' func_body '}'"); }
+;
+
+/* Общая голова для любой условной конструкции */
+if_statement_head:
+  TOK_IF '(' expr ')' '{' func_body '}' elif_statement { printNonTerminal("TOK_IF '(' expr ')' '{' func_body '}' elif_statement"); }
+;
+
+/* Последовательность конструкций elif */
+elif_statement:
+  TOK_ELIF '(' expr ')' '{' func_body '}' elif_statement    { printNonTerminal("TOK_ELIF '(' expr ')' '{' func_body '}' elif_statement"); }
+| %empty                                                    { /* Ничего не пишем */ }
+;
+
+/* Цикловая конструкция */
+while_statement:
+  TOK_WHILE '(' expr ')' '{' func_body '}' { printNonTerminal("TOK_WHILE '(' expr ')' '{' func_body '}'"); }
+;
+
+/* Выражение удаления массива */
+delete_statement:
+  TOK_DELETE ident_token { printNonTerminal("TOK_DELETE ident_token"); }
+;
+
+/* Здесь обрабатывается вызов функции */
+call_expr:
+  ident_token '(' arg_cons ')'  { printNonTerminal("ident_token '(' arg_cons ')'"); }
+;
+
+
+
+/* Выражение завершения процедуры */
+return_expr:
+  TOK_RET return_expr_tail { printNonTerminal("TOK_RET return_expr_tail"); }
+;
+
+/* Завершение процедуры может быть либо по значению, либо пустое */
+return_expr_tail:
+  expr      { printNonTerminal("expr"); }
+| %empty    { /* Ничего не пишем */ }
+;
+
+/* Выражение с присваиванием */
+assign_expr:
+  ident_token '=' expr  { printNonTerminal("ident_token '=' expr"); }
+| ident_token arr_index_token '=' expr  { printNonTerminal("ident_token arr_index_token '=' expr"); }
+;
+
+/* Обрабатываем последовательность аргументов */
+arg_cons:
+  expr                      { printNonTerminal("expr"); }
+| expr ',' arg_cons         { printNonTerminal("expr ',' arg_cons"); }
+| %empty                    { /* Ничего не пишем */ }
+;
+
+/* Допустимые выражения. Здесь допускается только rvalue (т.е. непосредственно вычисления) */
+expr:
+  const_token                   { printNonTerminal("const_token"); }
+| call_expr                     { printNonTerminal("call_expr"); }
+| ident_token                   { printNonTerminal("ident_token"); }
+| ident_token arr_index_token   { printNonTerminal("ident_token arr_index_token"); }
+| '(' expr ')'                  { printNonTerminal("'(' expr ')'"); }
+| expr '+' expr                 { printNonTerminal("expr '+' expr"); }
+| expr '-' expr                 { printNonTerminal("expr '-' expr"); }
+| expr '*' expr                 { printNonTerminal("expr '*' expr"); }
+| expr '/' expr                 { printNonTerminal("expr '/' expr"); }
+| expr '<' expr                 { printNonTerminal("expr '<' expr"); }
+| expr '>' expr                 { printNonTerminal("expr '>' expr"); }
+| expr TOK_LOGIC_AND expr       { printNonTerminal("expr TOK_LOGIC_AND expr"); }
+| expr TOK_LOGIC_OR expr        { printNonTerminal("expr TOK_LOGIC_OR expr"); }
+| expr TOK_IS_EQ expr           { printNonTerminal("expr TOK_IS_EQ expr"); }
+| expr TOK_IS_NOT_EQ expr       { printNonTerminal("expr TOK_IS_NOT_EQ expr"); }
+| expr TOK_IS_GEQ expr          { printNonTerminal("expr TOK_IS_GEQ expr"); }
+| expr TOK_IS_LEQ expr          { printNonTerminal("expr TOK_IS_LEQ expr"); }
+| '-' expr  %prec TOK_UMIN      { printNonTerminal("'-' expr  %prec TOK_UMIN"); }
+| '!' expr  %prec TOK_NOT       { printNonTerminal("'!' expr  %prec TOK_NOT"); }
+;
+
+/* Здесь обрабатываем лексему типа */
+type_token:
+  TOK_TYPE_INT  { printTerminal("TOK_TYPE_INT"); }
+| TOK_TYPE_CHAR { printTerminal("TOK_TYPE_CHAR"); }
+| TOK_TYPE_BOOL { printTerminal("TOK_TYPE_BOOL"); }
+| TOK_TYPE_VOID { printTerminal("TOK_TYPE_VOID"); }
+;
+
+/* Это опциональные модификаторы типа */
+obj_modifier:
+  '&'       {  printTerminal("&"); }
+| %empty    { /* Ничего не пишем */ }
+;
+
+
+/* Обращение к массиву по индексу либо выражение с указанием количества элементов */
+arr_index_token:
+  '[' expr ']'  arr_index_token { printNonTerminal("'[' expr ']'  arr_index_token"); }
+| '[' expr ']'                  { printNonTerminal("'[' expr ']'"); }
+;
+
+/* Объявление массива для случаев когда размер заранее неизвестен */
+arr_decl_token:
+  '[' ']' arr_decl_token { printNonTerminal("arr_decl_token"); }
+| '[' ']' { printNonTerminal("'[' ']'"); }
+;
+
+/* Здесь обрабатываем лексему идентификатора */
+ident_token:
+  TOK_IDENT { printTerminal("TOK_IDENT"); }
+;
+
+/* Здесь обрабатываем константные значения */
+const_token:
+  TOK_INT       { printTerminal("TOK_INT"); }
+| TOK_TRUE      { printTerminal("TOK_TRUE"); }
+| TOK_FALSE     { printTerminal("TOK_FALSE"); }
+| TOK_CHAR      { printTerminal("TOK_CHAR"); }
+;
+
+%%
+
+/**
+ * @brief Реакция на ошибку
+ *
+ * @param [in] msg Печатаемое сообщение
+ *
+ * Данная функция автоматически вызывается bison'ом если на вход поступает
+ * токен, не удовлетворяющий ни одному правилу
+ */
+void yyerror(char const * msg)
+{
+    fprintf (stderr,
+             "Ошибка: %d:%d: %s\n",
+             yylloc.first_line,
+             yylloc.first_column,
+             msg);
+    exit(1);
+}
+
+/**
+ * @brief Печать считанного терминального токена
+ *
+ * @param [in] tokName  Название класса токена
+ */
+static void printTerminal(const char * tokName)
+{
+    printf("<%s, \"%s\", %d:%d, %d:%d>\n",
+           tokName,
+           yytext,
+           yylloc.first_line,
+           yylloc.first_column,
+           yylloc.last_line,
+           yylloc.last_column);
+}
+
+/**
+ * @brief Печать выявленного нетерминала
+ *
+ * @param [in] tokName  Название класса токена
+ *
+ * Нетерминальные токены не имеют прямого отображения в исходном коде, поэтому
+ * для их печати мы не будем выводить положение в исходнике (хотя могли бы)
+ */
+static void printNonTerminal(const char * tokName)
+{
+    printf("<%s>\n",
+           tokName);
+}

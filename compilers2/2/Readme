@@ -1,0 +1,39 @@
+Readme:
+Install:
+tar -xvf IlyaZamyslovLab2.tar
+cd compilers_2/
+make
+
+make 				//сборка проекта и запуск test.z
+./a.out file_name 	//запуск с вашим файлом
+make clean			//очистка проекта
+make build			//сборка проекта
+make rebuild		//пересобрать проект
+
+Description of Assembly commands
+LOAD a, b 		(a and b from different memory, a=b;)
+LSHIFT a, b 	(a<<=b)
+RSHIFT a, b 	(a>>=b;)
+ADD a, b 		(a+=b;)
+SUB a, b 		(a-=b;)
+MUL a, b 		(a*=b;)
+DIV a, b 		(a/=b;)
+MOD a, b 		(a%=b;)
+BITAND a, b 	(a&=b;)
+XOR a, b 		(a^=b;)
+BITOR a, b 		(a|=b;)
+MOV a, b 		(a=b;)
+INV a 			(a=~a;)
+NOT a 			(a=!a;)
+AND a, b 		(a=a&&b;)
+OR a, b			(a=a||b;)
+LESSEQ a, b 	(a=a<=b;)
+MOREEQ a, b 	(a=a>=b;)
+EQ a, b 		(a=a==b;)
+NOTEQ a, b 		(a=a!=b;)
+LESS a, b 		(a=a<b;)
+MORE a, b 		(a=a>b;)
+CALL a 			(call function a, the arguments are stored in register r[30])
+RET 			(return, The arguments are stored in register r[30])
+LOGJMP a 		(if (r[31]) goto a;)
+JMP a 			(goto a;)
